@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true" focusable="false"><g class="b-jit">
+<g class="g-off" style="transform:translate(-6px,-6px) rotate(-12deg)"><rect x="36" y="16" width="44" height="36" rx="8" fill="#3a1d24" stroke="#FF4D8D" stroke-width="1.5"/>
+<text x="44" y="38" font-family="monospace" font-size="12" fill="#FF4D8D">x</text><circle class="pu" data-m="2" cx="68" cy="34" r="3" fill="#FF4D8D"/>
+<path d="M50 44 L56 42 L62 45 L68 43" stroke="#FF4D8D" fill="none" stroke-width="1.5"/></g>
+<g class="g-off" style="transform:translate(5px,4px)"><rect x="40" y="56" width="36" height="30" rx="8" fill="#2a1820"/><text x="47" y="75" font-family="monospace" font-size="10" fill="#FF4D8D">404</text></g>
+<g class="g-off" style="transform:translate(-10px,10px) rotate(30deg)"><rect x="26" y="58" width="10" height="20" rx="5" fill="#4a2a33"/></g>
+<g class="g-off" style="transform:translate(12px,-8px) rotate(-40deg)"><rect x="82" y="58" width="10" height="20" rx="5" fill="#4a2a33"/></g>
+<g class="g-off" style="transform:translate(-3px,6px)"><rect x="46" y="88" width="9" height="14" rx="4" fill="#4a2a33"/><rect x="62" y="88" width="9" height="14" rx="4" fill="#4a2a33"/></g>
+<line x1="70" y1="12" x2="80" y2="4" stroke="#FFB547" stroke-width="1.5"/><text class="b-twinkle" x="82" y="10" font-size="8" fill="#FFB547">⚡</text>
+</g></svg>

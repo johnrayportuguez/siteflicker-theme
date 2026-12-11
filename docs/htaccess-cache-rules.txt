@@ -1,0 +1,13 @@
+# BEGIN SiteFlicker cache
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^www\.siteflicker\.com$ [NC]
+RewriteCond %{HTTPS} =on [OR]
+RewriteCond %{HTTP:X-Forwarded-Proto} =https
+RewriteCond %{QUERY_STRING} ^$
+RewriteCond %{HTTP_COOKIE} !(wordpress_logged_in|wp-postpass|comment_author) [NC]
+RewriteCond %{DOCUMENT_ROOT}/wp-content/cache/siteflicker%{REQUEST_URI}index.html -f
+RewriteRule ^(.*/)?$ /wp-content/cache/siteflicker%{REQUEST_URI}index.html [L]
+</IfModule>
+# END SiteFlicker cache
