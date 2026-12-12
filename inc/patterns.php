@@ -174,7 +174,7 @@ function sf_tpl_404() {
 				array(
 					sf_p( 'error 404', array( 'class' => 'is-style-prompt' ) )
 					. sf_h( sf_mark( '404', 'violet' ) . ' · lost in space', array( 'level' => 1 ) )
-					. sf_p( 'Glitch took a wrong turn and this page doesn\'t exist (or it moved). Click Glitch to put him back together, then let\'s get you home.', array( 'size' => 'large' ) )
+					. sf_p( 'Yes, I facepalmed too. This page doesn\'t exist (or it moved). Let\'s get you back on track.', array( 'size' => 'large' ) )
 					. sf_buttons(
 						array(
 							array( 'cd ~/home', '/', array( 'class' => 'sf-icon-home' ) ),

@@ -37,6 +37,11 @@ add_filter(
 		}
 		$svg = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$svg = preg_replace( '#<\?xml.*?\?>#', '', $svg );
+		// John Ray's avatar replaces the robot when assets/avatar/<name>.webp exists.
+		$avatar = sf_avatar_markup( $m[1] );
+		if ( $avatar ) {
+			$svg = $avatar;
+		}
 
 		$alt = '';
 		if ( preg_match( '#<img[^>]*alt="([^"]*)"#', $html, $a ) ) {
@@ -47,14 +52,15 @@ add_filter(
 			$text  = preg_replace( '#<br\s*/?>#i', '|', $c[1] );
 			$lines = array_values( array_filter( array_map( 'trim', explode( '|', wp_strip_all_tags( $text ) ) ) ) );
 		}
-		$label  = $alt ? $alt : ucfirst( $m[1] );
+		$label  = $avatar ? sf_avatar_label( $m[1] ) : ( $alt ? $alt : ucfirst( $m[1] ) );
 		$button = sprintf(
-			'<button type="button" class="sf-bot sf-bot--%1$s" aria-label="%2$s" data-say="%3$s"%5$s><span class="sf-bubble" aria-live="polite"></span>%4$s</button>',
+			'<button type="button" class="sf-bot sf-bot--%1$s%6$s" aria-label="%2$s" data-say="%3$s"%5$s><span class="sf-bubble" aria-live="polite"></span>%4$s</button>',
 			esc_attr( $m[1] ),
 			esc_attr( $label . ' – ' . __( 'click to interact', 'siteflicker' ) ),
 			esc_attr( wp_json_encode( $lines ) ),
 			$svg,
-			preg_match( '#<img[^>]*style="[^"]*width:\s*([0-9.]+(?:px|rem|em|%))#', $html, $w ) ? ' style="width:' . esc_attr( $w[1] ) . '"' : ''
+			preg_match( '#<img[^>]*style="[^"]*width:\s*([0-9.]+(?:px|rem|em|%))#', $html, $w ) ? ' style="width:' . esc_attr( $w[1] ) . '"' : '',
+			$avatar ? ' sf-bot--avatar' : ''
 		);
 		$html = preg_replace( '#<img[^>]*>#', $button, $html, 1 );
 		return $html;
@@ -285,3 +291,46 @@ add_filter(
 	10,
 	3
 );
+
+/**
+ * Avatar image (John Ray's Meta avatar) for a robot slot, or '' when there is none.
+ *
+ * @param string $name Robot name (flick, byte, ...).
+ * @return string
+ */
+function sf_avatar_markup( $name ) {
+	$rel  = '/assets/avatar/' . $name . '.webp';
+	$file = SF_DIR . $rel;
+	if ( ! is_readable( $file ) ) {
+		return '';
+	}
+	$size = getimagesize( $file );
+	return sprintf(
+		'<span class="sf-avatar"><img src="%1$s" alt="" width="%2$d" height="%3$d" decoding="async"%4$s></span>',
+		esc_url( SF_URI . $rel . '?v=' . filemtime( $file ) ),
+		$size ? $size[0] : 300,
+		$size ? $size[1] : 300,
+		'flick' === $name ? '' : ' loading="lazy"'
+	);
+}
+
+/**
+ * Accessible label for an avatar slot.
+ *
+ * @param string $name Robot name.
+ * @return string
+ */
+function sf_avatar_label( $name ) {
+	$labels = array(
+		'flick'  => __( 'John Ray waving hello', 'siteflicker' ),
+		'byte'   => __( 'John Ray giving two thumbs up', 'siteflicker' ),
+		'cartie' => __( 'John Ray clapping', 'siteflicker' ),
+		'scout'  => __( 'John Ray thinking', 'siteflicker' ),
+		'archie' => __( 'John Ray pointing at you', 'siteflicker' ),
+		'ping'   => __( 'John Ray waving hello', 'siteflicker' ),
+		'pulse'  => __( 'John Ray hugging a heart', 'siteflicker' ),
+		'spark'  => __( 'John Ray with glowing eyes', 'siteflicker' ),
+		'glitch' => __( 'John Ray facepalming', 'siteflicker' ),
+	);
+	return ( $labels[ $name ] ?? __( 'John Ray', 'siteflicker' ) ) . ' – ' . __( 'avatar', 'siteflicker' );
+}
