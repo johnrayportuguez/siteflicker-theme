@@ -19,6 +19,6 @@
 <g class="fk-sx"><circle cx="44.5" cy="71" r="4" fill="url(#flk-l)"/></g>
 <ellipse cx="52" cy="69.5" rx="5" ry="1.8" fill="#fff" opacity=".75" transform="rotate(-12 52 69.5)"/>
 <g clip-path="url(#flk-bc)"><g class="fk-back" opacity="0"><rect x="53" y="73" width="14" height="10" rx="3" fill="#D3E0DA" stroke="#9FB3AA" stroke-width=".8"/><circle cx="60" cy="78" r="1.6" fill="#3DDC97"/></g>
-<g class="fk-face"><rect x="52" y="73" width="16" height="10" rx="3" fill="url(#flk-v)" stroke="url(#flk-h)" stroke-width="1"/><text x="54.6" y="80.5" font-family="monospace" font-size="6.5" font-weight="700" fill="#3DDC97">&gt;_</text></g></g>
+<g class="fk-face"><rect x="52" y="73" width="16" height="10" rx="3" fill="url(#flk-v)" stroke="url(#flk-h)" stroke-width="1"/><g transform="translate(60 78) scale(.37) translate(-20.5 -21)"><path d="M24.2 8.4 L13.4 23.2 H19.6 L16.2 33.6 L27.6 18.6 H21.4 L25.6 8.4 Z" fill="#3DDC97" opacity=".55" filter="url(#flk-g)"/><path d="M24.2 8.4 L13.4 23.2 H19.6 L16.2 33.6 L27.6 18.6 H21.4 L25.6 8.4 Z" fill="#3DDC97" stroke="#3DDC97" stroke-width="1" stroke-linejoin="round"/></g></g></g>
 <g class="fk-sx"><g class="b-wave"><g transform="rotate(35 76 72)"><rect x="71.5" y="51" width="9" height="22" rx="4.5" fill="url(#flk-l)"/><rect x="73.5" y="55" width="2" height="14" rx="1" fill="#fff" opacity=".45"/><circle cx="76" cy="51" r="5.2" fill="url(#flk-l)"/><circle cx="74.4" cy="49.4" r="1.4" fill="#fff" opacity=".7"/></g><circle cx="76" cy="72" r="4.2" fill="url(#flk-l)"/></g></g>
 </g></g></svg>
