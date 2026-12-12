@@ -233,7 +233,15 @@ add_filter(
 		} else {
 			$sizes = '(max-width: 1180px) calc(100vw - 2.5rem), 1080px';
 		}
-		return preg_replace( '/\ssizes="[^"]*"/', ' sizes="' . esc_attr( $sizes ) . '"', $html );
+		$html = preg_replace( '/\ssizes="[^"]*"/', ' sizes="' . esc_attr( $sizes ) . '"', $html );
+		if ( $query_id && is_front_page() ) {
+			// Home's project cards sit below the first screen: don't let them compete with it.
+			$html = str_replace( ' fetchpriority="high"', '', $html );
+			if ( false === strpos( $html, ' loading="' ) ) {
+				$html = preg_replace( '/<img /', '<img loading="lazy" ', $html, 1 );
+			}
+		}
+		return $html;
 	},
 	10,
 	3

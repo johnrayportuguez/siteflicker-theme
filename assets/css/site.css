@@ -953,3 +953,6 @@ html, body { overflow-x: clip; }
 @media (max-width: 781px) {
 	.sf-footer-links { grid-template-columns: 1fr 1fr; }
 }
+
+/* Footer contact links: at least 24px tall to tap */
+footer .has-small-font-size a { display: inline-block; min-height: 24px; line-height: 24px; }

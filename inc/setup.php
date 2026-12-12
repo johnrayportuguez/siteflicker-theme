@@ -30,7 +30,9 @@ add_action(
 	function () {
 		$css = SF_DIR . '/assets/css/site.css';
 		$js  = SF_DIR . '/assets/js/main.js';
-		wp_enqueue_style( 'siteflicker', SF_URI . '/assets/css/site.css', array(), SF_VERSION . '.' . filemtime( $css ) );
+		wp_register_style( 'siteflicker', false, array(), SF_VERSION . '.' . filemtime( $css ) );
+		wp_enqueue_style( 'siteflicker' );
+		wp_add_inline_style( 'siteflicker', sf_inline_css( $css ) );
 		wp_enqueue_script(
 			'siteflicker',
 			SF_URI . '/assets/js/main.js',
@@ -142,5 +144,38 @@ add_action(
 	function () {
 		echo '<a class="skip-link screen-reader-text" href="#main">' . esc_html__( 'Skip to content', 'siteflicker' ) . '</a>';
 		echo '<div class="sf-progress" aria-hidden="true"></div>';
+	}
+);
+
+/**
+ * The stylesheet printed inside <head> instead of linked, so the first paint does not wait for a
+ * second download. Comments and extra whitespace are stripped and relative url()s made absolute.
+ * Cached until the file changes.
+ *
+ * @param string $file Path to site.css.
+ * @return string
+ */
+function sf_inline_css( $file ) {
+	$key = 'sf_css_' . md5( $file . filemtime( $file ) . SF_URI );
+	$css = get_transient( $key );
+	if ( false !== $css ) {
+		return $css;
+	}
+	$css = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$css = preg_replace( '#/\*.*?\*/#s', '', $css );
+	$css = preg_replace( '#\s+#', ' ', $css );
+	$css = preg_replace( '#\s*([{};,])\s*#', '$1', $css );
+	$css = str_replace( ';}', '}', $css );
+	$css = str_replace( 'url(../', 'url(' . SF_URI . '/assets/', $css );
+	$css = trim( $css );
+	set_transient( $key, $css, MONTH_IN_SECONDS );
+	return $css;
+}
+
+/** Print small core block stylesheets (the menu's, for example) inline as well. */
+add_filter(
+	'styles_inline_size_limit',
+	function () {
+		return 60000;
 	}
 );

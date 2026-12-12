@@ -236,6 +236,7 @@
 			b.setAttribute('role', 'button');
 			b.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
 			b.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+			b.textContent = 'Switch to ' + next + ' mode';
 			b.title = 'Switch to ' + next + ' mode';
 		});
 		var m = d.querySelector('meta[name="theme-color"]'); if (m) { m.content = t === 'light' ? '#F3F7F5' : '#060A0D'; }
