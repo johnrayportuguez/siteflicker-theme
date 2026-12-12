@@ -442,4 +442,62 @@
 			rain('out', function () { location.href = a.href; });
 		});
 	}
+	/* Ambient particles behind the page -----------------------------------
+	   Soft drifting dots on a transparent canvas under all content. Scrolling
+	   pushes them with depth (near dots move more) and briefly brightens them.
+	   Skipped for reduced motion and Save-Data; paused while the tab is hidden. */
+	(function () {
+		var con = navigator.connection;
+		if (reduce || (con && con.saveData)) { return; }
+		var c = d.createElement('canvas'), x = c.getContext && c.getContext('2d');
+		if (!x) { return; }
+		c.className = 'sf-bgfx'; c.setAttribute('aria-hidden', 'true');
+		d.body.insertBefore(c, d.body.firstChild);
+		var W = 0, H = 0, r = 1, P = [], last = 0, raf = 0, sy = w.scrollY, sv = 0;
+		var DARK = ['61,220,151', '34,211,238', '157,134,255'], LIGHT = ['8,116,74', '8,120,140', '90,70,192'];
+		function mk(rand) {
+			var z = 0.25 + Math.random() * 0.75;
+			return { x: Math.random() * W, y: rand ? Math.random() * H : H + 4, z: z, r: 0.5 + z * 1.5, vx: (Math.random() - 0.5) * 0.12, vy: -(0.04 + Math.random() * 0.12) * z, c: Math.random() < 0.7 ? 0 : (Math.random() < 0.5 ? 1 : 2), t: Math.random() * 6.28 };
+		}
+		function size() {
+			r = Math.min(w.devicePixelRatio || 1, 1.5); W = w.innerWidth; H = w.innerHeight;
+			c.width = Math.round(W * r); c.height = Math.round(H * r); x.setTransform(r, 0, 0, r, 0, 0);
+			var n = Math.round(Math.min(80, Math.max(24, W * H / 18000)));
+			while (P.length < n) { P.push(mk(true)); }
+			P.length = n;
+		}
+		w.addEventListener('scroll', function () { var y = w.scrollY; sv += y - sy; sy = y; }, { passive: true });
+		function frame(now) {
+			raf = w.requestAnimationFrame(frame);
+			if (now - last < 33) { return; }
+			last = now;
+			var light = root.getAttribute('data-theme') === 'light', pal = light ? LIGHT : DARK;
+			var push = Math.max(-60, Math.min(60, sv)), boost = Math.min(1, Math.abs(push) / 30);
+			sv *= 0.82;
+			x.clearRect(0, 0, W, H);
+			for (var i = 0; i < P.length; i++) {
+				var p = P[i];
+				p.t += 0.03;
+				p.x += p.vx;
+				p.y += p.vy - push * p.z * 0.35;
+				if (p.y < -6) { p.y = H + 6; p.x = Math.random() * W; } else if (p.y > H + 6) { p.y = -6; p.x = Math.random() * W; }
+				if (p.x < -6) { p.x = W + 6; } else if (p.x > W + 6) { p.x = -6; }
+				var a = (light ? 0.16 : 0.22) * p.z * (0.7 + 0.3 * Math.sin(p.t)) * (1 + boost * 1.4);
+				x.fillStyle = 'rgba(' + pal[p.c] + ',' + a.toFixed(3) + ')';
+				x.beginPath();
+				if (boost > 0.15 && p.z > 0.5) {
+					var len = Math.min(10, Math.abs(push) * p.z * 0.25), dir = push > 0 ? 1 : -1;
+					x.ellipse(p.x, p.y + dir * len / 2, p.r, p.r + len / 2, 0, 0, 6.2832);
+				} else { x.arc(p.x, p.y, p.r, 0, 6.2832); }
+				x.fill();
+				if (p.z > 0.8) { x.fillStyle = 'rgba(' + pal[p.c] + ',' + (a * 0.25).toFixed(3) + ')'; x.beginPath(); x.arc(p.x, p.y, p.r * 3, 0, 6.2832); x.fill(); }
+			}
+		}
+		size();
+		var rt; w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150); });
+		d.addEventListener('visibilitychange', function () {
+			if (d.hidden) { w.cancelAnimationFrame(raf); raf = 0; } else if (!raf) { sy = w.scrollY; sv = 0; raf = w.requestAnimationFrame(frame); }
+		});
+		raf = w.requestAnimationFrame(frame);
+	})();
 })();

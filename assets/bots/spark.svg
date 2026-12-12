@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true" focusable="false"><defs><radialGradient id="spk-o" cx=".35" cy=".35"><stop offset="0" stop-color="#C9B8FF"/><stop offset=".6" stop-color="#7C5CFF"/><stop offset="1" stop-color="#3a2a90"/></radialGradient></defs>
-<ellipse cx="60" cy="112" rx="14" ry="3" fill="#7C5CFF" opacity=".3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true" focusable="false"><defs><radialGradient id="spk-o" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#E4DAFF"/><stop offset=".3" stop-color="#A68CFF"/><stop offset=".72" stop-color="#6A48F0"/><stop offset="1" stop-color="#2A1C78"/></radialGradient><radialGradient id="spk-i" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#22184A"/><stop offset="1" stop-color="#05030F"/></radialGradient><radialGradient id="spk-gs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7C5CFF" stop-opacity=".5"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient><filter id="spk-g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+<ellipse cx="60" cy="112" rx="20" ry="4" fill="url(#spk-gs)"/>
 <g class="b-float">
-<g class="b-ring1"><ellipse cx="60" cy="56" rx="46" ry="12" fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="6 5"/></g>
-<g class="b-ring2"><ellipse cx="60" cy="56" rx="12" ry="44" fill="none" stroke="#3DDC97" stroke-width="1.2" stroke-dasharray="3 5"/></g>
+<circle cx="60" cy="56" r="30" fill="#7C5CFF" opacity=".45" filter="url(#spk-g)"/>
+<g class="b-ring1"><ellipse cx="60" cy="56" rx="46" ry="12" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="6 5"/></g>
+<g class="b-ring2"><ellipse cx="60" cy="56" rx="12" ry="44" fill="none" stroke="#3DDC97" stroke-width="1.3" stroke-dasharray="3 5"/></g>
 <circle cx="60" cy="56" r="26" fill="url(#spk-o)"/>
-<circle cx="60" cy="56" r="11" fill="#0b0820"/><circle class="pu" data-m="5" cx="60" cy="56" r="5" fill="#E6F1EC"/>
+<path d="M78 40A24 24 0 0 1 72 77" stroke="#C9B8FF" stroke-width="1.4" fill="none" opacity=".55" stroke-linecap="round"/>
+<ellipse cx="50" cy="42" rx="9" ry="4.5" fill="#fff" opacity=".55" transform="rotate(-35 50 42)"/>
+<circle cx="60" cy="56" r="12" fill="#3a2a90"/><circle cx="60" cy="56" r="11" fill="url(#spk-i)"/>
+<g class="pu" data-m="5"><circle cx="60" cy="56" r="6.5" fill="#C9B8FF" opacity=".6" filter="url(#spk-g)"/><circle cx="60" cy="56" r="5" fill="#E6F1EC"/><circle cx="58.3" cy="54.3" r="1.5" fill="#fff"/></g>
 <circle class="a-burst" cx="60" cy="56" r="26" fill="none" stroke="#C9B8FF" stroke-width="2" opacity="0"/>
 <text class="b-twinkle a-flash" x="20" y="22" font-size="10" fill="#FFB547">✦</text><text class="b-twinkle" x="92" y="98" font-size="8" fill="#22D3EE">✦</text>
 </g></svg>

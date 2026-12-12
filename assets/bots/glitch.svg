@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true" focusable="false"><g class="b-jit">
-<g class="g-off" style="transform:translate(-6px,-6px) rotate(-12deg)"><rect x="36" y="16" width="44" height="36" rx="8" fill="#3a1d24" stroke="#FF4D8D" stroke-width="1.5"/>
-<text x="44" y="38" font-family="monospace" font-size="12" fill="#FF4D8D">x</text><circle class="pu" data-m="2" cx="68" cy="34" r="3" fill="#FF4D8D"/>
-<path d="M50 44 L56 42 L62 45 L68 43" stroke="#FF4D8D" fill="none" stroke-width="1.5"/></g>
-<g class="g-off" style="transform:translate(5px,4px)"><rect x="40" y="56" width="36" height="30" rx="8" fill="#2a1820"/><text x="47" y="75" font-family="monospace" font-size="10" fill="#FF4D8D">404</text></g>
-<g class="g-off" style="transform:translate(-10px,10px) rotate(30deg)"><rect x="26" y="58" width="10" height="20" rx="5" fill="#4a2a33"/></g>
-<g class="g-off" style="transform:translate(12px,-8px) rotate(-40deg)"><rect x="82" y="58" width="10" height="20" rx="5" fill="#4a2a33"/></g>
-<g class="g-off" style="transform:translate(-3px,6px)"><rect x="46" y="88" width="9" height="14" rx="4" fill="#4a2a33"/><rect x="62" y="88" width="9" height="14" rx="4" fill="#4a2a33"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" aria-hidden="true" focusable="false"><defs><radialGradient id="glt-c" cx=".3" cy=".2" r=".95"><stop offset="0" stop-color="#7A3A4A"/><stop offset=".5" stop-color="#3A1D24"/><stop offset="1" stop-color="#1A0A0F"/></radialGradient><radialGradient id="glt-l" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#7A4552"/><stop offset="1" stop-color="#2A141A"/></radialGradient><radialGradient id="glt-gs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF4D8D" stop-opacity=".35"/><stop offset="1" stop-color="#FF4D8D" stop-opacity="0"/></radialGradient><filter id="glt-g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+<ellipse cx="60" cy="110" rx="26" ry="4" fill="url(#glt-gs)"/>
+<g class="b-jit">
+<g class="g-off" style="transform:translate(-6px,-6px) rotate(-12deg)"><rect x="37.5" y="16" width="44" height="36" rx="8" fill="none" stroke="#22D3EE" stroke-width="1" opacity=".45"/><rect x="36" y="16" width="44" height="36" rx="8" fill="url(#glt-c)" stroke="#FF4D8D" stroke-width="1.5"/><path d="M41 19.5H60" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".3"/>
+<g font-family="monospace" font-size="12" fill="#FF4D8D"><text x="44" y="38" filter="url(#glt-g)" opacity=".7">x</text><text x="44" y="38">x</text></g><g class="pu" data-m="2"><circle cx="68" cy="34" r="4" fill="#FF4D8D" opacity=".6" filter="url(#glt-g)"/><circle cx="68" cy="34" r="3" fill="#FF4D8D"/><circle cx="67.1" cy="33" r=".9" fill="#FFE3EE"/></g>
+<path d="M50 44L56 42L62 45L68 43" stroke="#FF4D8D" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g class="g-off" style="transform:translate(5px,4px)"><rect x="40" y="56" width="36" height="30" rx="8" fill="url(#glt-c)"/><path d="M45 58.6H60" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".25"/><g font-family="monospace" font-size="10" fill="#FF4D8D"><text x="47" y="75" filter="url(#glt-g)" opacity=".7">404</text><text x="47" y="75">404</text></g></g>
+<g class="g-off" style="transform:translate(-10px,10px) rotate(30deg)"><rect x="26" y="58" width="10" height="20" rx="5" fill="url(#glt-l)"/></g>
+<g class="g-off" style="transform:translate(12px,-8px) rotate(-40deg)"><rect x="82" y="58" width="10" height="20" rx="5" fill="url(#glt-l)"/></g>
+<g class="g-off" style="transform:translate(-3px,6px)"><rect x="46" y="88" width="9" height="14" rx="4" fill="url(#glt-l)"/><rect x="62" y="88" width="9" height="14" rx="4" fill="url(#glt-l)"/></g>
 <line x1="70" y1="12" x2="80" y2="4" stroke="#FFB547" stroke-width="1.5"/><text class="b-twinkle" x="82" y="10" font-size="8" fill="#FFB547">⚡</text>
 </g></svg>
