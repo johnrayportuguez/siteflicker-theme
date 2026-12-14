@@ -100,6 +100,29 @@
 		var parts = el.innerHTML.split(/\s*(?:·|\||<br\s*\/?>)\s*/i).filter(Boolean);
 		var track = '<span class="sf-marquee__track">' + parts.map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</span>';
 		el.innerHTML = track + track.replace('sf-marquee__track"', 'sf-marquee__track" aria-hidden="true"');
+		if (reduce) { return; }
+		var btn = d.createElement('button'); // moving content needs a way to stop it
+		btn.type = 'button'; btn.className = 'sf-marquee-toggle'; btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'pause';
+		btn.setAttribute('aria-label', 'Pause the moving list');
+		btn.addEventListener('click', function () {
+			var on = el.classList.toggle('is-paused');
+			btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? 'play' : 'pause';
+			btn.setAttribute('aria-label', on ? 'Play the moving list' : 'Pause the moving list');
+		});
+		el.insertAdjacentElement('afterend', btn);
+	});
+
+	/* Whole card is clickable: a click on empty card space follows the heading link */
+	$('.is-style-glass-card').forEach(function (card) {
+		var link = card.querySelector('h2 a[href], h3 a[href]');
+		if (!link || card.querySelectorAll('a[href]').length > 3) { return; }
+		card.classList.add('sf-card-link');
+		card.addEventListener('click', function (e) {
+			if (e.defaultPrevented || e.button !== 0 || e.target.closest('a, button, input, select, textarea, summary, label')) { return; }
+			if (String(w.getSelection ? w.getSelection() : '').length) { return; } // let people select text
+			if (e.metaKey || e.ctrlKey) { w.open(link.href, '_blank', 'noopener'); return; }
+			link.click();
+		});
 	});
 
 	/* Interactive terminal (from a "Terminal commands" list) --------------- */
