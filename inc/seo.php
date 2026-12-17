@@ -435,3 +435,78 @@ add_filter(
 		return $robots;
 	}
 );
+
+/*
+ * Standalone apps that live in their own folders on the server (not WordPress pages).
+ * They stay reachable from the portfolio's "visit live site" buttons, but are kept out
+ * of search: Apache sends "X-Robots-Tag: noindex" for every file in them (via a marked
+ * block in the root .htaccess), and AI crawlers are asked not to fetch them.
+ */
+function sf_hidden_apps() {
+	return array( 'allies', 'allies-pos', 'deepwater', 'image-optimizer', 'loop-link', 'luma', 'snap-local', 'youtube-downloader' );
+}
+
+/** Write (or with $remove, clear) the theme's block in the root .htaccess. Returns true on success. */
+function sf_htaccess_hidden_apps( $remove = false ) {
+	if ( ! function_exists( 'insert_with_markers' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/misc.php';
+	}
+	$file = ABSPATH . '.htaccess';
+	if ( ( file_exists( $file ) && ! is_writable( $file ) ) || ( ! file_exists( $file ) && ! is_writable( ABSPATH ) ) ) {
+		return false;
+	}
+	$lines = array();
+	if ( ! $remove ) {
+		$re    = implode( '|', array_map( 'preg_quote', sf_hidden_apps() ) );
+		$lines = array(
+			'<IfModule mod_setenvif.c>',
+			'SetEnvIf Request_URI "^/(' . $re . ')(/|$)" SF_HIDE',
+			'</IfModule>',
+			'<IfModule mod_headers.c>',
+			'Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=SF_HIDE',
+			'Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=REDIRECT_SF_HIDE',
+			'</IfModule>',
+		);
+	}
+	return (bool) insert_with_markers( $file, 'SiteFlicker hidden apps', $lines );
+}
+
+add_action(
+	'admin_init',
+	function () {
+		if ( get_option( 'sf_htaccess_ver' ) === SF_VERSION || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( sf_htaccess_hidden_apps() ) {
+			update_option( 'sf_htaccess_ver', SF_VERSION, false );
+		}
+	}
+);
+add_action(
+	'switch_theme',
+	function () {
+		sf_htaccess_hidden_apps( true );
+		delete_option( 'sf_htaccess_ver' );
+	}
+);
+
+/* robots.txt: AI crawlers skip the hidden apps (search bots still fetch them to see the noindex). */
+add_filter(
+	'robots_txt',
+	function ( $output, $public ) {
+		if ( ! $public ) {
+			return $output;
+		}
+		$group = '';
+		foreach ( array( 'GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended', 'PerplexityBot', 'Applebot-Extended', 'Bytespider' ) as $bot ) {
+			$group .= "User-agent: $bot\n";
+		}
+		$group .= "Disallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n";
+		foreach ( sf_hidden_apps() as $app ) {
+			$group .= "Disallow: /$app/\n";
+		}
+		return rtrim( $output ) . "\n\n" . $group;
+	},
+	20,
+	2
+);
