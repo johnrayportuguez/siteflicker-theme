@@ -163,7 +163,7 @@ function sf_seed() {
 	}
 
 	// 3. Resume PDF.
-	$cv = sf_import_media( 'docs/John-Ray-Portuguez-CV-2026.pdf', 'John Ray Portuguez – CV 2026' );
+	$cv = sf_import_media( 'docs/John-Ray-Portuguez-CV.pdf', 'John Ray Portuguez – CV 2026' );
 	if ( $cv ) {
 		update_option( 'sf_resume_id', $cv );
 	}

@@ -432,8 +432,9 @@ function sf_asset( $path ) {
 	return SF_URI . '/assets/' . ltrim( $path, '/' );
 }
 
-/** Resume PDF URL (Media Library copy if imported). */
+/** Resume PDF URL: the CV shipped with the theme (versioned, so a new file is never served stale). */
 function sf_resume_url() {
-	$id = (int) get_option( 'sf_resume_id' );
-	return $id ? wp_get_attachment_url( $id ) : sf_asset( 'docs/John-Ray-Portuguez-CV-2026.pdf' );
+	$file = 'docs/John-Ray-Portuguez-CV.pdf';
+	$path = SF_DIR . '/assets/' . $file;
+	return sf_asset( $file ) . ( file_exists( $path ) ? '?v=' . filemtime( $path ) : '' );
 }

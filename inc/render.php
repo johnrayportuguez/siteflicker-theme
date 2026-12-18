@@ -293,3 +293,18 @@ add_filter(
 	10,
 	3
 );
+
+/*
+ * Every link to an older copy of the CV (Media Library uploads or earlier theme files)
+ * points to the current one, so the resume.pdf button and print view always use it.
+ */
+add_filter(
+	'render_block',
+	function ( $html ) {
+		if ( false === strpos( $html, 'John-Ray-Portuguez-CV' ) ) {
+			return $html;
+		}
+		return preg_replace( '#href="[^"]*/John-Ray-Portuguez-CV[^"/]*\.pdf(\?[^"]*)?"#', 'href="' . esc_url( sf_resume_url() ) . '"', $html );
+	},
+	20
+);

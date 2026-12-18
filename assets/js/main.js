@@ -240,10 +240,26 @@
 		if (navigator.clipboard) { navigator.clipboard.writeText(addr).then(function () { toast('✓ ' + addr + ' copied to clipboard'); }, function () {}); }
 	});
 
-	/* Print view */
+	/* Print view: print the CV PDF (same file as the resume.pdf button) */
 	d.addEventListener('click', function (e) {
 		var a = e.target.closest && e.target.closest('a[href="#print"]');
-		if (a) { e.preventDefault(); w.print(); }
+		if (!a) { return; }
+		e.preventDefault();
+		var pdf = d.querySelector('a[href*="/docs/John-Ray-Portuguez-CV"]');
+		if (!pdf) { w.print(); return; } // no CV link on this page: print the page itself
+		var old = d.getElementById('sf-print-frame'); if (old) { old.remove(); }
+		var f = d.createElement('iframe'); f.id = 'sf-print-frame'; f.title = 'CV for printing'; f.src = pdf.href;
+		f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+		f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+		var done = false;
+		function fallback() { if (!done) { done = true; w.open(pdf.href, '_blank', 'noopener'); } }
+		f.onload = function () {
+			setTimeout(function () {
+				try { f.contentWindow.focus(); f.contentWindow.print(); done = true; } catch (err) { fallback(); }
+			}, 300);
+		};
+		setTimeout(fallback, 6000); // viewer never loaded (e.g. PDF viewer turned off): open it instead
+		d.body.appendChild(f);
 	});
 
 	/* Light / dark mode -------------------------------------------------- */
