@@ -280,15 +280,33 @@
 		});
 		var m = d.querySelector('meta[name="theme-color"]'); if (m) { m.content = t === 'light' ? '#F3F7F5' : '#060A0D'; }
 	}
+	var vtFrom = null; // where the switch was clicked (circular reveal grows from there)
 	function setTheme(t) {
 		var apply = function () { root.setAttribute('data-theme', t); syncTheme(); };
 		try { localStorage.setItem('sf-theme', t); } catch (err) {}
-		if (d.startViewTransition && !reduce) { d.startViewTransition(apply); }
+		if (d.startViewTransition && !reduce) {
+			var vt = d.startViewTransition(apply);
+			// Inspired by Magic UI AnimatedThemeToggler (MIT): the new theme spreads out in a circle.
+			if (vt && vt.ready && root.animate) {
+				var x = vtFrom ? vtFrom[0] : w.innerWidth - 40, y = vtFrom ? vtFrom[1] : 30;
+				var rad = Math.hypot(Math.max(x, w.innerWidth - x), Math.max(y, w.innerHeight - y));
+				vt.ready.then(function () {
+					root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] },
+						{ duration: 550, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' });
+				}).catch(function () {});
+			}
+			vtFrom = null;
+		}
 		else { root.classList.add('sf-theme-anim'); apply(); setTimeout(function () { root.classList.remove('sf-theme-anim'); }, 400); }
 		toast(t === 'light' ? '☀ light mode on' : '☾ dark mode on');
 	}
 	themeBtns.forEach(function (b) {
-		b.addEventListener('click', function (e) { e.preventDefault(); setTheme(theme() === 'light' ? 'dark' : 'light'); });
+		b.addEventListener('click', function (e) {
+			e.preventDefault();
+			var r = b.getBoundingClientRect();
+			vtFrom = e.clientX || e.clientY ? [e.clientX, e.clientY] : [r.left + r.width / 2, r.top + r.height / 2];
+			setTheme(theme() === 'light' ? 'dark' : 'light');
+		});
 		b.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); b.click(); } });
 	});
 	syncTheme();
@@ -414,9 +432,133 @@
 	}
 	$('pre.wp-block-code').forEach(function (pre) {
 		var b = d.createElement('button'); b.type = 'button'; b.className = 'sf-copy-code'; b.textContent = 'copy';
-		b.addEventListener('click', function () { if (navigator.clipboard) { navigator.clipboard.writeText(pre.innerText.replace(/copy$/, '').trim()).then(function () { b.textContent = 'copied ✓'; setTimeout(function () { b.textContent = 'copy'; }, 1500); }); } });
+		b.addEventListener('click', function () { if (navigator.clipboard) { navigator.clipboard.writeText(pre.innerText.replace(/(copy|copied ✓)$/, '').trim()).then(function () { b.textContent = 'copied ✓'; b.classList.add('is-done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('is-done'); }, 1500); }); } });
 		pre.appendChild(b);
 	});
+	/* Library-inspired effects (subtle; all off with reduced motion) ------- */
+
+	/* Sliding highlight that glides between items.
+	   Inspired by Motion Primitives AnimatedBackground / Animate UI tabs (MIT). */
+	function glider(box, cls) {
+		var g = d.createElement('span'); g.className = 'sf-glide ' + cls; g.setAttribute('aria-hidden', 'true');
+		box.classList.add('sf-has-glide'); box.insertBefore(g, box.firstChild);
+		return function (el) {
+			if (!el) { g.classList.remove('is-on'); return; }
+			var r = el.getBoundingClientRect(), o = box.getBoundingClientRect();
+			g.style.transform = 'translate(' + (r.left - o.left - box.clientLeft) + 'px,' + (r.top - o.top - box.clientTop) + 'px)';
+			g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+			g.classList.add('is-on');
+		};
+	}
+	if (!reduce) {
+		// Filter chips: the active pill slides to the chip you pick.
+		$('.is-style-filter-chips').forEach(function (group) {
+			var move = glider(group, 'sf-glide--chip');
+			var place = function () { move(group.querySelector('.is-active .wp-block-button__link')); };
+			$('.wp-block-button__link', group).forEach(function (a) { a.addEventListener('click', function () { setTimeout(place, 0); }); });
+			place(); w.addEventListener('resize', place, { passive: true });
+			if (d.fonts && d.fonts.ready) { d.fonts.ready.then(place); }
+		});
+		// Header menu (desktop): a soft highlight follows the pointer, resting on the current page.
+		var navUl = d.querySelector('.sf-header .wp-block-navigation__container');
+		if (navUl && hover) {
+			var moveNav = glider(navUl, 'sf-glide--nav');
+			var here = $(':scope > .wp-block-navigation-item > .wp-block-navigation-item__content', navUl).filter(function (a) {
+				var path = a.pathname.replace(/\/+$/, '/'), now = location.pathname.replace(/\/+$/, '/');
+				return a.host === location.host && path !== '/' && now.indexOf(path) === 0;
+			})[0] || navUl.querySelector('.current-menu-item > a, [aria-current="page"]');
+			var home = function () { moveNav(here && here.parentElement); };
+			$(':scope > .wp-block-navigation-item > .wp-block-navigation-item__content', navUl).forEach(function (a) {
+				a.addEventListener('pointerenter', function () { moveNav(a.parentElement); });
+				a.addEventListener('focus', function () { moveNav(a.parentElement); });
+			});
+			navUl.addEventListener('pointerleave', home);
+			home(); w.addEventListener('resize', home, { passive: true });
+			if (d.fonts && d.fonts.ready) { d.fonts.ready.then(home); }
+		}
+	}
+
+	/* Shimmer on the main call-to-action buttons.
+	   Inspired by Magic UI ShimmerButton / AnimatedShinyText (MIT). CSS does the motion. */
+	$('.wp-block-button').filter(function (bw) {
+		return !/is-style-/.test(bw.className) && !bw.closest('.is-style-filter-chips,.sf-dock,.sf-theme-toggle,.sf-term,.wp-block-post-navigation-link');
+	}).forEach(function (bw, i) { bw.classList.add('sf-shimmer'); bw.style.setProperty('--sf-sh-d', (i % 4) * 1.1 + 's'); });
+
+	/* Subtle 3D tilt on clickable cards (desktop mouse only, max 4deg).
+	   Inspired by Aceternity 3D Card / React Bits TiltedCard. */
+	if (hover && !reduce) {
+		$('.sf-card-link').forEach(function (c) {
+			c.classList.add('sf-tilt');
+			c.addEventListener('pointermove', function (e) {
+				var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+				c.style.setProperty('--sf-ry', (px * 8).toFixed(2) + 'deg');
+				c.style.setProperty('--sf-rx', (-py * 6).toFixed(2) + 'deg');
+			}, { passive: true });
+			c.addEventListener('pointerleave', function () { c.style.setProperty('--sf-rx', '0deg'); c.style.setProperty('--sf-ry', '0deg'); });
+		});
+	}
+
+	/* Headings that blur in word by word as they scroll into view (headings that don't decode).
+	   Inspired by Magic UI BlurFade / React Bits BlurText. Words stay real text for screen readers. */
+	if (!reduce) {
+		$('main :is(h2,h3)').filter(function (h) {
+			return h.closest('.sf-reveal') && !h.dataset.sfAutoDecode && !h.closest('.is-style-decode,.is-style-typewriter,.is-style-count-up,.is-style-timeline,.sf-term') && h.textContent.length < 90;
+		}).forEach(function (h) {
+			var n = 0, walker = d.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [];
+			while (walker.nextNode()) { nodes.push(walker.currentNode); }
+			nodes.forEach(function (t) {
+				var frag = d.createDocumentFragment();
+				t.nodeValue.split(/(\s+)/).forEach(function (part) {
+					if (!part) { return; }
+					if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(part)); return; }
+					var sp = d.createElement('span'); sp.className = 'sf-w'; sp.style.setProperty('--i', Math.min(n++, 12)); sp.textContent = part; frag.appendChild(sp);
+				});
+				t.parentNode.replaceChild(frag, t);
+			});
+			h.classList.add('sf-blur');
+		});
+	}
+
+	/* Flickering grid behind the hero and page headers (echoes the name SiteFlicker).
+	   Inspired by Magic UI FlickeringGrid (MIT). Low resolution, runs only while on screen. */
+	(function () {
+		if (reduce || !w.HTMLCanvasElement) { return; }
+		var host = d.querySelector('main .sf-hero') || d.querySelector('main > section:first-child, main > .wp-block-post-content > section:first-child, main > .wp-block-post-content > .wp-block-group:first-child');
+		if (!host || host.closest('.single-post')) { return; }
+		var cv = d.createElement('canvas'); cv.className = 'sf-flicker'; cv.setAttribute('aria-hidden', 'true');
+		var ctx = cv.getContext('2d'); if (!ctx) { return; }
+		host.classList.add('sf-has-flicker'); host.appendChild(cv); // last child: keeps WordPress's first-child spacing rules untouched (no layout shift)
+		var STEP = 12, SQ = 3, cols = 0, rows = 0, cells = null, running = false, raf = 0, last = 0, rgb = '61,220,151';
+		function size() {
+			var r = host.getBoundingClientRect();
+			cv.width = Math.ceil(r.width); cv.height = Math.ceil(r.height);
+			cols = Math.ceil(cv.width / STEP); rows = Math.ceil(cv.height / STEP);
+			cells = new Float32Array(cols * rows);
+			for (var i = 0; i < cells.length; i++) { cells[i] = Math.random() * 0.3; }
+			rgb = root.getAttribute('data-theme') === 'light' ? '8,116,74' : '61,220,151';
+		}
+		function draw(t) {
+			raf = running ? w.requestAnimationFrame(draw) : 0;
+			if (t - last < 90) { return; } // ~11 fps is plenty for a flicker
+			last = t;
+			ctx.clearRect(0, 0, cv.width, cv.height);
+			for (var i = 0; i < cells.length; i++) {
+				if (Math.random() < 0.03) { cells[i] = Math.random() * 0.3; }
+				if (cells[i] < 0.04) { continue; }
+				ctx.fillStyle = 'rgba(' + rgb + ',' + cells[i].toFixed(2) + ')';
+				ctx.fillRect((i % cols) * STEP, Math.floor(i / cols) * STEP, SQ, SQ);
+			}
+		}
+		function start() { if (!running && !d.hidden) { running = true; raf = w.requestAnimationFrame(draw); } }
+		function stop() { running = false; if (raf) { w.cancelAnimationFrame(raf); raf = 0; } }
+		size();
+		var vis = io(function (en) { en.forEach(function (x) { if (x.isIntersecting) { start(); } else { stop(); } }); }, { rootMargin: '0px' });
+		if (vis) { vis.observe(host); } else { start(); }
+		d.addEventListener('visibilitychange', function () { if (d.hidden) { stop(); } else if (!vis) { start(); } else { vis.unobserve(host); vis.observe(host); } });
+		var rt; w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 200); }, { passive: true });
+		new MutationObserver(size).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+	}());
+
 	/* Matrix page transition ------------------------------------------------
 	   Out: green rain covers the page, then the browser navigates for real.
 	   In: the next page starts covered (head script + CSS) and the rain clears it. */
