@@ -136,6 +136,7 @@ function sf_footer_markup() {
 	}
 	$cont   = sf_p( 'contact', array( 'class' => 'is-style-prompt' ) )
 		. sf_p( 'It\'s {time} in Manila.<br>+63 961 127 6811<br><a href="mailto:johnrayportuguez@gmail.com">johnrayportuguez@gmail.com</a>', array( 'size' => 'small' ) )
+		. '<!-- wp:social-links --><ul class="wp-block-social-links"><!-- wp:social-link {"url":"https://gravatar.com/wonderlandsweetlyf224ef7038","service":"gravatar","rel":"me"} /--></ul><!-- /wp:social-links -->'
 		. sf_bot( 'flick', '110px', array( 'say' => 'see you soon!|$ exit 0|thanks for visiting ✓' ) );
 	$cols   = sf_cols(
 		array(

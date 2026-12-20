@@ -1094,3 +1094,9 @@ section.is-layout-constrained:not([class*="wp-container-"]) > p.wp-block-paragra
 	.wp-block-details::details-content { transition: none; }
 }
 
+/* Footer profile icons (Gravatar): site colours, 44px touch target */
+.sf-footer .wp-block-social-links { padding-left: 0; margin-block: .75rem; }
+.sf-footer .wp-block-social-links .wp-social-link { background: transparent; color: var(--sf-green); border: 1px solid rgba(61, 220, 151, .25); border-radius: 12px; transition: border-color .25s, background-color .25s; }
+.sf-footer .wp-block-social-links .wp-social-link:hover { background: rgba(61, 220, 151, .1); border-color: var(--sf-green); transform: none; }
+.sf-footer .wp-block-social-links .wp-block-social-link-anchor { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: inherit; }
+.sf-footer .wp-block-social-links .wp-block-social-link-anchor svg { width: 22px; height: 22px; color: currentColor; fill: currentColor; }
