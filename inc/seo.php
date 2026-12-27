@@ -222,7 +222,7 @@ add_action(
 
 /** Description for the current view. */
 function sf_meta_description() {
-	$default = __( 'Web developer and designer in Mandaluyong, Metro Manila. John Ray Portuguez builds fast WordPress websites and WooCommerce stores for businesses in the Philippines and worldwide.', 'siteflicker' );
+	$default = __( 'SiteFlicker is John Ray Portuguez, a web developer in Metro Manila building fast WordPress websites and WooCommerce stores for businesses in the Philippines and worldwide.', 'siteflicker' );
 	if ( is_singular() ) {
 		$p    = get_queried_object();
 		$text = has_excerpt( $p ) ? $p->post_excerpt : wp_strip_all_tags( strip_shortcodes( $p->post_content ) );
@@ -233,7 +233,7 @@ function sf_meta_description() {
 		return wp_trim_words( $text, 28, '…' );
 	}
 	if ( is_home() ) {
-		return __( 'Articles by John Ray Portuguez on websites, WordPress, security, speed and growing your business online.', 'siteflicker' );
+		return __( 'The SiteFlicker blog: plain-language tips on WordPress, website speed, security and growing your business online, from web developer John Ray Portuguez.', 'siteflicker' );
 	}
 	if ( is_tax( 'project_type' ) || is_category() || is_tag() ) {
 		$term = get_queried_object();
@@ -509,4 +509,25 @@ add_filter(
 	},
 	20,
 	2
+);
+
+/*
+ * Keep app card text (Image Optimizer, Snap Local...) out of Google's result descriptions.
+ * The cards stay visible to visitors, and the pages stay in the index.
+ */
+add_filter(
+	'render_block_core/post-template',
+	function ( $html ) {
+		if ( false === strpos( $html, 'project_type-ai-apps' ) ) {
+			return $html;
+		}
+		$tags = new WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag( array( 'tag_name' => 'LI', 'class_name' => 'project_type-ai-apps' ) ) ) {
+			// Google only reads data-nosnippet on div, span and section, so mark the card inside the <li>.
+			if ( $tags->next_tag( 'DIV' ) ) {
+				$tags->set_attribute( 'data-nosnippet', true );
+			}
+		}
+		return $tags->get_updated_html();
+	}
 );
