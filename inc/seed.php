@@ -130,8 +130,6 @@ function sf_seed() {
 			sf_app_body( 'A screen capture and recording tool that runs locally, so your recordings stay on your machine.', array( 'Capture and record', 'Local-first and private', 'Simple, fast UI' ) ) ),
 		array( 'Luma', 24, array( 'ai-apps' ), 'img/shots/luma.webp', 'Luma', 'Screen brightness and eye comfort tool', 'SiteFlicker', 'JavaScript · AI-assisted', 'https://siteflicker.com/luma/', 'A screen brightness and eye comfort tool for long working sessions.',
 			sf_app_body( 'A screen brightness and eye-comfort tool for long working sessions at the screen.', array( 'Dim and warm the screen', 'Eye-comfort presets', 'Lightweight' ) ) ),
-		array( 'DeepWater', 25, array( 'ai-apps' ), 'img/shots/deepwater.webp', 'DeepWater', 'Web-based strategy game', 'SiteFlicker', 'JavaScript · AI-assisted', 'https://siteflicker.com/deepwater/', 'A web-based naval strategy game: one ocean, two commanders.',
-			sf_app_body( 'A web-based strategy game. One ocean, two commanders, played right in the browser.', array( 'Turn-based strategy', 'Runs in any modern browser', 'Built with an AI-assisted workflow' ) ) ),
 	);
 	foreach ( $projects as $p ) {
 		if ( get_page_by_path( sanitize_title( $p[0] ), OBJECT, 'project' ) ) {

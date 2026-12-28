@@ -43,7 +43,7 @@ function sf_mega_menu_markup() {
 }
 
 function sf_header_markup() {
-	$links = array( 'home' => '/', 'work' => '/work/', 'services' => '/services/', 'about' => '/about/', 'resume' => '/resume/', 'blog' => '/blog/', 'contact' => '/contact/' );
+	$links = array( 'home' => '/', 'work' => '/work/', 'games' => 'https://siteflicker.com/games/', 'services' => '/services/', 'about' => '/about/', 'resume' => '/resume/', 'blog' => '/blog/', 'contact' => '/contact/' );
 	$nav   = '';
 	foreach ( $links as $label => $url ) {
 		if ( 'services' === $label ) {
@@ -121,7 +121,7 @@ function sf_footer_markup() {
 	$brand .= sf_p( 'open to work', array( 'class' => 'is-style-badge sf-open-to-work' ) );
 	$links  = sf_p( 'sitemap', array( 'class' => 'is-style-prompt' ) )
 		. sf_list(
-			array( '<a href="/work/">work</a>', '<a href="/services/">services</a>', '<a href="/about/">about</a>', '<a href="/resume/">resume</a>', '<a href="/blog/">blog</a>', '<a href="/contact/">contact</a>', '<a href="/privacy-policy/">privacy</a>' ),
+			array( '<a href="/work/">work</a>', '<a href="https://siteflicker.com/games/">games</a>', '<a href="/services/">services</a>', '<a href="/about/">about</a>', '<a href="/resume/">resume</a>', '<a href="/blog/">blog</a>', '<a href="/contact/">contact</a>', '<a href="/privacy-policy/">privacy</a>' ),
 			array( 'class' => 'sf-footer-links', 'name' => 'Footer links' )
 		);
 	$lists  = array( 'service' => '', 'area' => '' );
@@ -312,6 +312,7 @@ add_action(
 			'testimonials'   => array( 'Testimonials (placeholders)', 'sf_testimonials_markup', array( 'sf-sections' ), true ),
 			'featured-work'  => array( 'Featured client work', 'sf_section_featured_work', array( 'sf-work' ), true ),
 			'ai-apps'        => array( 'AI apps', 'sf_section_ai_apps', array( 'sf-work' ), true ),
+			'games'          => array( 'Games', 'sf_section_games', array( 'sf-work' ), true ),
 			'timeline'       => array(
 				'Experience timeline (scroll-linked)',
 				function () {

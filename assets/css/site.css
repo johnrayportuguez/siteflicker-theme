@@ -1100,3 +1100,16 @@ section.is-layout-constrained:not([class*="wp-container-"]) > p.wp-block-paragra
 .sf-footer .wp-block-social-links .wp-social-link:hover { background: rgba(61, 220, 151, .1); border-color: var(--sf-green); transform: none; }
 .sf-footer .wp-block-social-links .wp-block-social-link-anchor { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: inherit; }
 .sf-footer .wp-block-social-links .wp-block-social-link-anchor svg { width: 22px; height: 22px; color: currentColor; fill: currentColor; }
+
+/* Game cards */
+.sf-games > .is-style-glass-card { display: flex; flex-direction: column; }
+.sf-games > .is-style-glass-card > .wp-block-buttons { margin-top: auto; padding-top: .75rem; }
+.sf-game-shot { margin: 0; }
+.sf-game-shot img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; }
+.sf-games h3 a { color: inherit; text-decoration: none; }
+.sf-games h3 a:hover, .sf-games h3 a:focus-visible { color: var(--sf-green); }
+
+/* Touch screens: headings split into words keep their spaces (a flex link would swallow them), still 44px tall. */
+@media (pointer: coarse) {
+	main .sf-blur.sf-blur a { display: inline-block; padding-block: .55rem; }
+}

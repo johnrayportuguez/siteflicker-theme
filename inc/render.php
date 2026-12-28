@@ -308,3 +308,23 @@ add_filter(
 	},
 	20
 );
+
+/* "play →" buttons say which game they open, for screen readers. */
+add_filter(
+	'render_block_core/button',
+	function ( $html, $block ) {
+		if ( false === strpos( $block['attrs']['className'] ?? '', 'sf-play' ) ) {
+			return $html;
+		}
+		foreach ( sf_games() as $g ) {
+			if ( false !== strpos( $html, '/games/' . $g[0] . '/' ) ) {
+				/* translators: %s: game name. */
+				$label = sprintf( __( 'Play %s (opens in a new tab)', 'siteflicker' ), html_entity_decode( $g[2] ) );
+				return preg_replace( '/<a\s/', '<a aria-label="' . esc_attr( $label ) . '" ', $html, 1 );
+			}
+		}
+		return $html;
+	},
+	10,
+	2
+);

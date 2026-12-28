@@ -245,7 +245,7 @@ function sf_section_stats() {
 	return sf_section(
 		'Stats',
 		sf_group(
-			sf_stat( '11+', 'years building for the web' ) . sf_stat( '7', 'companies and teams', 'cyan' ) . sf_stat( '10+', 'client websites shipped', 'violet' ) . sf_stat( '6', 'independent AI-assisted apps' ),
+			sf_stat( '11+', 'years building for the web' ) . sf_stat( '7', 'companies and teams', 'cyan' ) . sf_stat( '10+', 'client websites shipped', 'violet' ) . sf_stat( '5', 'independent AI-assisted apps' ),
 			array( 'layout' => 'grid', 'min' => '12rem', 'cols' => 4, 'gap' => '20', 'name' => 'Stat tiles' )
 		),
 		array( 'pad' => array( '20', '20' ) )
@@ -321,6 +321,49 @@ function sf_section_ai_apps() {
 		array( 'valign' => 'center', 'name' => 'AI heading' )
 	);
 	return sf_section( 'AI apps', $head . sf_query_projects( array( 'per' => 6, 'terms' => array( 'ai-apps' ), 'kind' => 'app', 'min' => '17rem', 'name' => 'AI apps', 'id' => 12 ) ) );
+}
+
+/** Games on siteflicker.com/games/: folder, picture, name, one line, players. */
+function sf_games() {
+	return array(
+		array( 'uno', 'last-card', 'Last Card', 'Match colours, throw action cards and be the first to empty your hand.', '2–4 players or bots' ),
+		array( 'tower-bomb', 'tower-bomb', 'Tower Bomb', 'Build toy towers, then take turns bombing everybody else\'s.', '2–4 players or bots' ),
+		array( 'tank-hills', 'tank-hills', 'Tank Hills', 'Aim and fire over hills that break apart. Last tank standing wins.', '2–4 players or bots' ),
+		array( 'chess', 'chess', 'Dama &amp; Mate', 'Chess and Filipino dama on a 3D board, with lessons and puzzles.', '1–2 players' ),
+		array( 'jelly-brawl', 'jelly-brawl', 'Jelly Brawl', 'Pick a jelly hero, team up and break the enemy base.', '2–10 players or bots' ),
+		array( 'crumble-clash', 'crumble-clash', 'Crumble Clash', 'Charge, dash and knock your friends off a crumbling floor.', '2–10 players or bots' ),
+		array( 'deepwater', 'deepwater', 'Deepwater', 'Hide your fleet and sink everybody else\'s, one shot at a time.', '2–4 players or bots' ),
+	);
+}
+
+/** Games section. The games live outside WordPress, so links are absolute. */
+function sf_section_games() {
+	$base  = 'https://siteflicker.com/games/';
+	$cards = '';
+	foreach ( sf_games() as $g ) {
+		$url    = $base . $g[0] . '/';
+		$cards .= sf_group(
+			sf_img( sf_asset( 'img/games/' . $g[1] . '.webp' ), array( 'class' => 'sf-game-shot', 'alt' => $g[2] . ' game', 'name' => 'Picture: ' . $g[2] ) )
+			. sf_h( '<a href="' . $url . '" target="_blank" rel="noreferrer noopener">' . $g[2] . '</a>', array( 'level' => 3, 'size' => 'large' ) )
+			. sf_p( $g[3], array( 'size' => 'small' ) )
+			. sf_p( $g[4], array( 'class' => 'is-style-tags' ) )
+			. sf_buttons( array( array( 'play →', $url, array( 'style' => 'glass-pill', 'class' => 'sf-play', 'target' => 1 ) ) ) ),
+			array( 'class' => 'is-style-glass-card', 'padx' => '20', 'gap' => '10', 'layout' => 'default', 'name' => 'Game: ' . $g[2] )
+		);
+	}
+	$head = sf_cols(
+		array(
+			array( sf_head( 'ls ./games', 'Games you can play right now', 'I build browser games too. Play alone or with friends, on a computer or a phone. Nothing to install.' ), '75%', array( 'valign' => 'center' ) ),
+			array( sf_bot( 'flick', '170px', array( 'align' => 'center', 'say' => 'press start|player 2 joined|gg ✓' ) ), '25%', array( 'valign' => 'center', 'class' => 'sf-hide-mobile' ) ),
+		),
+		array( 'valign' => 'center', 'name' => 'Games heading' )
+	);
+	return sf_section(
+		'Games',
+		$head
+		. sf_group( $cards, array( 'class' => 'sf-games', 'layout' => 'grid', 'min' => '15rem', 'cols' => 4, 'gap' => '30', 'name' => 'Game cards' ) )
+		. sf_buttons( array( array( 'all games', $base, array( 'style' => 'glass-pill', 'class' => 'sf-icon-arrow', 'target' => 1 ) ) ), array( 'justify' => 'center' ) )
+	);
 }
 
 /** One timeline role. */
@@ -428,7 +471,7 @@ function sf_page_header( $prompt, $title, $lead, $bot ) {
  * ---------------------------------------------------------------------- */
 
 function sf_page_home() {
-	return sf_section_hero() . sf_section_stats() . sf_section_marquee() . sf_section_services() . sf_section_featured_work() . sf_section_ai_apps() . sf_section_timeline_teaser() . sf_section_process() . sf_section_cta();
+	return sf_section_hero() . sf_section_stats() . sf_section_marquee() . sf_section_services() . sf_section_featured_work() . sf_section_ai_apps() . sf_section_games() . sf_section_timeline_teaser() . sf_section_process() . sf_section_cta();
 }
 
 function sf_page_services() {
@@ -567,7 +610,6 @@ function sf_page_resume() {
 				'<a href="https://www.siteflicker.com/image-optimizer" target="_blank" rel="noreferrer noopener">Image Optimizer</a> · image optimization tool',
 				'<a href="https://siteflicker.com/snap-local" target="_blank" rel="noreferrer noopener">Snap Local</a> · screen capture and recording',
 				'<a href="https://siteflicker.com/luma/" target="_blank" rel="noreferrer noopener">Luma</a> · screen brightness and eye comfort',
-				'<a href="https://siteflicker.com/deepwater/" target="_blank" rel="noreferrer noopener">DeepWater</a> · web-based strategy game',
 			)
 		),
 		array( 'class' => 'is-style-glass-card', 'padx' => '30', 'gap' => '20', 'layout' => 'default', 'name' => 'Projects list' )

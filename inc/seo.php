@@ -127,7 +127,7 @@ add_action(
 				}
 			}
 		}
-		$out .= "\n## About and contact\n\n" . $line( 'All services', '/services/' ) . $line( 'Portfolio', '/work/' ) . $line( 'About John Ray', '/about/' ) . $line( 'Contact', '/contact/' );
+		$out .= "\n## About and contact\n\n" . $line( 'All services', '/services/' ) . $line( 'Portfolio', '/work/' ) . "- [Games](https://siteflicker.com/games/): browser games built by John Ray\n" . $line( 'About John Ray', '/about/' ) . $line( 'Contact', '/contact/' );
 		$out .= "\n## Articles\n\n";
 		foreach ( get_posts( array( 'numberposts' => 20 ) ) as $post ) {
 			$out .= '- [' . html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $post ) . ")\n";
@@ -194,6 +194,8 @@ function sf_seo_title() {
 function sf_legacy_redirects() {
 	return array(
 		'siteflicker'                 => '/',
+		'deepwater'                   => '/games/deepwater/',
+		'work/deepwater'              => '/games/deepwater/',
 		'web-developer-services'      => '/services/',
 		'web-developer-works'         => '/work/',
 		'web-developer-blog'          => '/blog/',
@@ -443,7 +445,7 @@ add_filter(
  * block in the root .htaccess), and AI crawlers are asked not to fetch them.
  */
 function sf_hidden_apps() {
-	return array( 'allies', 'allies-pos', 'deepwater', 'image-optimizer', 'loop-link', 'luma', 'snap-local', 'youtube-downloader' );
+	return array( 'allies', 'allies-pos', 'image-optimizer', 'luma', 'snap-local', 'youtube-downloader' );
 }
 
 /** Write (or with $remove, clear) the theme's block in the root .htaccess. Returns true on success. */
@@ -465,6 +467,10 @@ function sf_htaccess_hidden_apps( $remove = false ) {
 			'<IfModule mod_headers.c>',
 			'Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=SF_HIDE',
 			'Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=REDIRECT_SF_HIDE',
+			'</IfModule>',
+			// Deepwater moved into the games folder.
+			'<IfModule mod_alias.c>',
+			'RedirectMatch 301 "^/deepwater(/.*)?$" "/games/deepwater/"',
 			'</IfModule>',
 		);
 	}
@@ -530,4 +536,21 @@ add_filter(
 		}
 		return $tags->get_updated_html();
 	}
+);
+
+/* The game cards on the home page stay out of Google's result descriptions too. */
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		if ( false === strpos( $block['attrs']['className'] ?? '', 'sf-games' ) ) {
+			return $html;
+		}
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( $tags->next_tag( 'DIV' ) ) {
+			$tags->set_attribute( 'data-nosnippet', true );
+		}
+		return $tags->get_updated_html();
+	},
+	10,
+	2
 );
