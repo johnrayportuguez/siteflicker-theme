@@ -21,7 +21,7 @@ function sf_landing_pages() {
 			'name'  => 'WordPress websites',
 			'icon'  => 'wordpress',
 			'desc'  => 'Custom sites your team can edit',
-			'seo'   => 'WordPress Developer in the Philippines: Custom Websites',
+			'seo'   => 'WordPress Developer & Web Design in the Philippines',
 			'about' => 'WordPress website design and development',
 		),
 		'woocommerce-developer'         => array(
@@ -39,7 +39,7 @@ function sf_landing_pages() {
 			'name'  => 'Speed and SEO',
 			'icon'  => 'speed',
 			'desc'  => 'Faster pages that Google can read',
-			'seo'   => 'Website Speed Optimization & Technical SEO Philippines',
+			'seo'   => 'Website Speed Optimization Services Philippines',
 			'about' => 'Website speed optimization and technical SEO',
 		),
 		'website-maintenance-repair'    => array(
@@ -50,6 +50,15 @@ function sf_landing_pages() {
 			'desc'  => 'Fixes, updates and hacked-site clean-up',
 			'seo'   => 'WordPress Maintenance & Website Repair Philippines',
 			'about' => 'Website maintenance and repair',
+		),
+		'freelance-web-developer-philippines' => array(
+			'type'  => 'service',
+			'path'  => '/services/freelance-web-developer-philippines/',
+			'name'  => 'Freelance developer',
+			'icon'  => 'code',
+			'desc'  => 'One senior developer, start to finish',
+			'seo'   => 'Freelance Web Developer in the Philippines',
+			'about' => 'Freelance web development',
 		),
 		'web-developer-mandaluyong'     => array(
 			'type'  => 'area',
@@ -193,6 +202,17 @@ function sf_page_lp_wordpress() {
 		)
 	)
 	. sf_lp_text(
+		'design --wordpress',
+		'WordPress design and development in one place',
+		sf_lp_paras(
+			array(
+				"Some WordPress design studios hand you a picture of a website, then pass it to someone else to build. I do both, so the design is made with real content, real phones and the WordPress editor in mind from the start.",
+				"We begin with what your customers need to do: call, visit, book or ask for a quote. That decides the order of each page. Colours, type and photos come next, taken from your brand if you have one. If you don't, we agree on a simple style that you can reuse on signs and social posts.",
+				"You can also bring your own designer. I'll build from their file and tell you early if something won't work well on a phone.",
+			)
+		)
+	)
+	. sf_lp_text(
 		'git log --steps',
 		'How a WordPress project runs',
 		sf_list(
@@ -301,8 +321,8 @@ function sf_page_lp_woocommerce() {
 function sf_page_lp_speed() {
 	return sf_page_header(
 		sf_a( '/services/', 'services' ) . ' / speed-and-seo',
-		'Website speed optimization and technical SEO',
-		"Slow pages lose visitors before they read a word. I find what's holding your website back, fix it, and make sure Google can understand every page.",
+		'Website speed optimization services in the Philippines',
+		"Slow pages lose visitors before they read a word. I find what's holding your website back, fix it, and sort out the technical SEO so Google can understand every page.",
 		'scout'
 	)
 	. sf_lp_text(
@@ -371,7 +391,7 @@ function sf_page_lp_speed() {
 function sf_page_lp_care() {
 	return sf_page_header(
 		sf_a( '/services/', 'services' ) . ' / care-and-rescue',
-		'WordPress maintenance and website repair',
+		'WordPress maintenance and website repair in the Philippines',
 		"Website down, hacked or behaving strangely? Send me the address and what you're seeing. I fix broken WordPress sites, then keep them updated so it's far less likely to happen again.",
 		'glitch'
 	)
@@ -408,7 +428,17 @@ function sf_page_lp_care() {
 		sf_lp_paras(
 			array(
 				"Most emergencies start as a small job nobody did. Regular care means WordPress, plugins and themes are updated after a backup, not instead of one, and someone looks at the site afterwards to confirm it still works.",
-				"It also includes security checks, uptime watching, renewal reminders for your domain and certificate, and small content edits. If something fails, the fix starts from a recent backup, not from zero.",
+				"If something fails, the fix starts from a recent backup, not from zero. Here's what regular care includes:",
+			)
+		)
+		. sf_list(
+			array(
+				"<strong>Updates.</strong> WordPress, plugins and themes, with a backup taken first.",
+				"<strong>Backups.</strong> Kept away from the website itself, so one problem can't take both.",
+				"<strong>Security checks.</strong> Unknown users, changed files and plugins nobody maintains any more.",
+				"<strong>Uptime watching.</strong> So you hear about an outage from me and not from a customer.",
+				"<strong>Renewal reminders.</strong> For your domain and security certificate.",
+				"<strong>Small edits.</strong> New hours, photos, staff or services.",
 			)
 		)
 		. sf_p( "Certificates cause more surprise outages than people expect. My article on " . sf_a( '/how-ssl-keeps-your-website-and-your-customers-secure/', 'how SSL works' ) . " explains the warnings and what they mean." )
@@ -430,6 +460,85 @@ function sf_page_lp_care() {
 			array( 'Speed up a slow site', '/services/website-speed-seo/' ),
 			array( 'Start fresh on WordPress', '/services/wordpress-website-development/' ),
 			array( 'Fix or rebuild a store', '/services/woocommerce-developer/' ),
+		)
+	)
+	. sf_section_cta();
+}
+
+function sf_page_lp_freelance() {
+	return sf_page_header(
+		sf_a( '/services/', 'services' ) . ' / freelance',
+		'Freelance web developer in the Philippines',
+		"One senior developer from the first message to launch and after. I design, build and look after WordPress websites for businesses in the Philippines, and join teams abroad that need an extra pair of hands.",
+		'flick'
+	)
+	. sf_lp_text(
+		'whoami --freelance',
+		'What you get when you work with me',
+		sf_lp_paras(
+			array(
+				"I'm John Ray Portuguez, a web developer in Mandaluyong, Metro Manila. I've built websites for more than 11 years, including work with BuddyBoss, Nexcess and 7 teams in total. SiteFlicker is my own practice, so the person who answers your message is the person who writes the code.",
+				"That keeps things simple. Nothing gets lost between a salesperson, a project manager and a developer, and when you ask why something works the way it does, I can tell you.",
+			)
+		)
+	)
+	. sf_lp_cards(
+		'diff freelancer agency employee',
+		'Freelancer, agency or full-time hire?',
+		"Each one suits a different situation. Here's an honest comparison, including when I'm not the right choice.",
+		array(
+			array( 'briefcase', 'A freelancer', "Best for a business website, an online store, a redesign or steady upkeep. You deal with one person, and the scope can stay small." ),
+			array( 'building', 'An agency', "Better when you need many specialists at once, such as branding, video, advertising and development on the same deadline." ),
+			array( 'store', 'A full-time employee', "Makes sense when there's development work every day and someone in your company who can manage it." ),
+		)
+	)
+	. sf_lp_cards(
+		'ls ./work-types',
+		'What people hire me for',
+		'',
+		array(
+			array( 'wordpress', sf_a( '/services/wordpress-website-development/', 'New WordPress websites' ), "Designed and built around your customers, then handed over so your team can edit it." ),
+			array( 'cart', sf_a( '/services/woocommerce-developer/', 'Online stores' ), "WooCommerce shops with local payment and shipping options." ),
+			array( 'speed', sf_a( '/services/website-speed-seo/', 'Speed and SEO work' ), "Finding what slows a site down and fixing it, with before and after results." ),
+			array( 'shield', sf_a( '/services/website-maintenance-repair/', 'Care and repairs' ), "Updates, backups and fixes, including for sites another developer left behind." ),
+			array( 'design', 'Figma to WordPress', "Your designer's file turned into responsive, accessible pages." ),
+			array( 'code', 'Contract development', "Senior front-end or WordPress help for agencies and product teams, remote and using your tools." ),
+		)
+	)
+	. sf_lp_text(
+		'cat how-i-work.md',
+		'How working together goes',
+		sf_list(
+			array(
+				"<strong>Send me a short message.</strong> Say what your business does, what you need and when. A link to your current site helps if you have one.",
+				"<strong>Agree on the scope in writing.</strong> You get a page list, a timeline and what's included before anything starts.",
+				"<strong>Follow the build on a private link.</strong> You see real pages early and can comment from your phone.",
+				"<strong>Launch with everything in your name.</strong> The domain, hosting and administrator account belong to you.",
+				"<strong>Keep going, or don't.</strong> I can look after the site afterwards, or hand it to your team with notes.",
+			),
+			array( 'ordered' => true )
+		)
+		. sf_p( "I usually reply within a few hours, Monday to Saturday, 8 AM to 10 PM Manila time. Work happens online, and in Metro Manila we can arrange to meet when a project needs it." )
+		. sf_p( "Still comparing developers? My guide on " . sf_a( '/how-to-choose-a-web-developer-in-the-philippines/', 'how to choose a web developer in the Philippines' ) . " has questions to ask anyone, including me." )
+	)
+	. sf_lp_projects( 'Projects to look at first', "Client websites in healthcare, retail and property. Each one explains the challenge and what I built.", array( 'healthcare', 'e-commerce', 'real-estate' ), 205 )
+	. sf_lp_faq(
+		'Questions about hiring a freelancer',
+		array(
+			array( 'What happens if you are unavailable?', "Your website doesn't depend on me to stay online. You own every account, the site is built with standard WordPress blocks, and another WordPress developer can take over." ),
+			array( 'Do you work with clients outside Metro Manila?', "Yes. I work online with businesses across the Philippines and abroad. Calls, chat and a preview link cover almost everything." ),
+			array( 'Can you work with clients overseas?', "Yes. I've worked with international teams and can overlap with US, UK, EU and Australian hours." ),
+			array( 'Do you handle both design and development?', "Yes. I can design the site and build it. If you already have a designer or a finished Figma file, I build from that." ),
+			array( 'How do I check your work before hiring you?', "Open the projects on my work page, then visit the live sites on your own phone. My resume lists the teams I've worked with." ),
+		)
+	)
+	. sf_lp_links(
+		'see --also',
+		'Related pages',
+		array(
+			array( 'See my work', '/work/' ),
+			array( 'About John Ray', '/about/' ),
+			array( 'All services', '/services/' ),
 		)
 	)
 	. sf_section_cta();

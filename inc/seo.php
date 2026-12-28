@@ -201,6 +201,13 @@ function sf_legacy_redirects() {
 		'web-developer-blog'          => '/blog/',
 		'web-developer-contact'       => '/contact/',
 		'category/blog'               => '/blog/',
+		// The 2021 copy of the site that lived in /old/ (works once that folder is deleted).
+		'old'                         => '/',
+		'old/blog'                    => '/blog/',
+		'old/category/blog'           => '/blog/',
+		'old/ssl-integration-makes-website-secure'                => '/how-ssl-keeps-your-website-and-your-customers-secure/',
+		'old/maximize-brand-social-media'                         => '/grow-your-brand-with-social-media-and-a-website-that-backs-it-up/',
+		'old/responsive-design-support-going-change-game-website' => '/why-responsive-design-wins-customers/',
 		'how-ssl-integration-makes-your-website-more-secure' => '/how-ssl-keeps-your-website-and-your-customers-secure/',
 		'maximize-your-brand-through-the-social-media'       => '/grow-your-brand-with-social-media-and-a-website-that-backs-it-up/',
 		'how-is-responsive-design-support-is-going-to-change-the-game-in-your-website' => '/why-responsive-design-wins-customers/',

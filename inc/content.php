@@ -202,8 +202,8 @@ function sf_query_projects( $o = array() ) {
 /** Home hero with dual CTA, interactive terminal and Flick. */
 function sf_section_hero() {
 	$left  = sf_p( 'open to work · remote · Manila GMT+8', array( 'class' => 'is-style-badge sf-open-to-work' ) );
-	$left .= sf_h( 'Senior Front-End &amp; ' . sf_mark( 'WordPress' ) . ' Developer', array( 'level' => 1 ) );
-	$left .= sf_p( 'I\'m John Ray, a web developer and designer in Mandaluyong, Metro Manila. For 11+ years I\'ve built custom WordPress themes, plugins and fast, accessible websites for businesses in the Philippines and worldwide. I also ship AI-assisted apps.', array( 'size' => 'large' ) );
+	$left .= sf_h( 'Web &amp; ' . sf_mark( 'WordPress' ) . ' Developer in the Philippines', array( 'level' => 1 ) );
+	$left .= sf_p( 'I\'m John Ray, a senior front-end developer and web designer in Mandaluyong, Metro Manila. For 11+ years I\'ve built custom WordPress themes, plugins and fast, accessible websites for businesses in the Philippines and worldwide. I also ship AI-assisted apps.', array( 'size' => 'large' ) );
 	$left .= sf_buttons(
 		array(
 			array( './start-project', '/contact/', array( 'class' => 'sf-icon-rocket' ) ),
@@ -216,7 +216,7 @@ function sf_section_hero() {
 		array(
 			'help — try: skills, projects, experience, ai, hire, contact',
 			'skills — HTML5 · CSS3 · JavaScript · PHP · MySQL · WordPress · WooCommerce · Figma · AI-assisted dev',
-			'projects — ManilaMed, RAW Juice Bar, Rosen-Alp, Nicola Cerini + 6 AI-built apps → <a href="/work/">/work</a>',
+			'projects — ManilaMed, RAW Juice Bar, Rosen-Alp, Nicola Cerini + 5 AI-built apps → <a href="/work/">/work</a>',
 			'experience — 11+ yrs · Nexcess · BuddyBoss · Vision TV PH · Sunday Studio · Sourcefit · Comm&amp;Sense → <a href="/resume/">/resume</a>',
 			'ai — I build with Claude, OpenAI Codex and Devin AI: prompt engineering + rapid prototyping',
 			'hire — Available now for full-time and freelance work → <a href="/contact/">/contact</a>',
