@@ -83,6 +83,30 @@ function sf_pos_body() {
 	);
 }
 
+/** Puffisle: card text. */
+function sf_puffisle_excerpt() {
+	return 'A 3D pet game for Android: raise a mythical creature on its own island. Plays offline, with no ads or purchases.';
+}
+
+/** Puffisle: project page. */
+function sf_puffisle_body() {
+	return sf_h( 'What it does', array( 'class' => 'sf-icon-terminal' ) )
+		. sf_p( 'Puffisle: 3D Mythical Pet is an Android game I published on Google Play under SiteFlicker. You choose a mythical creature, look after it on a small 3D island and watch it grow from a baby into an elder. How you care for it shapes the pet it becomes.' )
+		. sf_h( 'Highlights', array( 'class' => 'sf-icon-ai' ) )
+		. sf_list(
+			array(
+				'Ten creatures to raise, including a dragon, phoenix, unicorn, kitsune and kraken',
+				'Five life stages, with a new look at each one',
+				'Eight mini-games, plus friendly cartoon battles and tournament cups',
+				'Islands to visit, from meadow and jungle to snowy peaks',
+				'Hats, capes, plants and homes, bought with coins earned by playing',
+				'No ads, no purchases, no accounts and no data collected',
+				'Works offline, with a backup file to restore your pet',
+			)
+		)
+		. sf_p( 'Built independently in Godot 4 using an AI-assisted workflow.', array( 'class' => 'is-style-tags' ) );
+}
+
 /** Run the seed. */
 function sf_seed() {
 	if ( get_option( 'sf_seeded' ) ) {
@@ -137,6 +161,7 @@ function sf_seed() {
 			sf_case_body( 'A consulting and investment firm needed a professional site that presents its services and expertise.', 'A professional WordPress site with service pages and lead-focused contact paths.', '[Edit: add details or outcome.]' ) ),
 		// Apps.
 		array( 'Allie\'s POS', 20, array( 'ai-apps' ), 'img/shots/allies-pos.webp', 'Allie\'s POS', 'Android point-of-sale app', 'SiteFlicker', 'Kotlin · Android · AI-assisted', 'https://www.siteflicker.com/allies-pos/', sf_pos_excerpt(), sf_pos_body() ),
+		array( 'Puffisle', 21, array( 'ai-apps' ), 'img/shots/puffisle.webp', 'Puffisle', 'Android pet game', 'SiteFlicker', 'Godot 4 · Android · AI-assisted', 'https://play.google.com/store/apps/details?id=com.pocketling.game', sf_puffisle_excerpt(), sf_puffisle_body() ),
 	);
 	foreach ( $projects as $p ) {
 		if ( get_page_by_path( sanitize_title( $p[0] ), OBJECT, 'project' ) ) {

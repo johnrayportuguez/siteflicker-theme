@@ -144,7 +144,11 @@ add_filter(
 			return $html;
 		}
 		$post_id = $instance->context['postId'] ?? get_the_ID();
-		return get_post_meta( (int) $post_id, 'sf_live_url', true ) ? $html : '';
+		$url = (string) get_post_meta( (int) $post_id, 'sf_live_url', true );
+		if ( 'play.google.com' === wp_parse_url( $url, PHP_URL_HOST ) ) {
+			$html = str_replace( 'visit live site', 'get it on Google Play', $html );
+		}
+		return $url ? $html : '';
 	},
 	10,
 	3

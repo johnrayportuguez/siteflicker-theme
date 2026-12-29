@@ -537,7 +537,7 @@ function sf_page_work() {
 		),
 		array( 'class' => 'is-style-filter-chips', 'name' => 'Filter chips (labels must match project types)' )
 	);
-	return sf_page_header( 'ls ./work --all', 'Website design and development portfolio', 'WordPress websites I\'ve designed and developed for clients in healthcare, e-commerce, retail, real estate and finance, in the Philippines and abroad, plus an Android point-of-sale app. Pick an industry to see only that work, and hover a card to scroll the page.', 'cartie' )
+	return sf_page_header( 'ls ./work --all', 'Website design and development portfolio', 'WordPress websites I\'ve designed and developed for clients in healthcare, e-commerce, retail, real estate and finance, in the Philippines and abroad, plus my own Android apps. Pick an industry to see only that work, and hover a card to scroll the page.', 'cartie' )
 		. sf_section( 'All projects', $chips . sf_spacer( '1rem' ) . sf_query_projects( array( 'per' => 30, 'min' => '20rem', 'name' => 'All projects', 'id' => 21 ) ), array( 'pad' => array( '20', '60' ) ) )
 		. sf_section_cta();
 }
@@ -638,6 +638,7 @@ function sf_page_resume() {
 		. sf_list(
 			array(
 				'<a href="https://www.siteflicker.com/allies-pos/" target="_blank" rel="noreferrer noopener">Allie\'s POS</a> · offline Android point-of-sale app',
+				'<a href="https://play.google.com/store/apps/details?id=com.pocketling.game" target="_blank" rel="noreferrer noopener">Puffisle</a> · 3D pet game for Android, on Google Play',
 				'<a href="https://siteflicker.com/games/" target="_blank" rel="noreferrer noopener">SiteFlicker Games</a> · browser games to play alone or with friends',
 			)
 		),
