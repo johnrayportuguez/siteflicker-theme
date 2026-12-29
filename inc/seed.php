@@ -62,6 +62,27 @@ function sf_app_body( $what, $features ) {
 		. sf_p( 'Built independently using an AI-assisted workflow (Claude, OpenAI Codex and Devin AI) for rapid prototyping, with hand-tuned front-end and QA.', array( 'class' => 'is-style-tags' ) );
 }
 
+/** Allie's POS: card text. */
+function sf_pos_excerpt() {
+	return 'An offline Android point-of-sale app for a dessert restaurant: orders, payments, kitchen slips, stock and daily sales.';
+}
+
+/** Allie's POS: project page. */
+function sf_pos_body() {
+	return sf_app_body(
+		'Allie\'s POS is a native Android app made for the iMin Swift 2 Pro, a handheld terminal with a built-in receipt printer. Staff take orders, record payments and print slips on one device. It needs no internet connection, and records stay on the device with backups to a local folder.',
+		array(
+			'Dine-in, take-out, delivery and pick-up orders, with orders you can hold and resume',
+			'Records cash and staff-confirmed e-wallet payments, and works out the change',
+			'Customer receipt plus separate slips for the hot kitchen and the bingsu station',
+			'Ingredient stock with recipes and low-stock alerts',
+			'Daily sales, expenses and net sales, with CSV reports',
+			'Staff time-in and time-out by selfie or PIN',
+			'Automatic local backups that can be restored',
+		)
+	);
+}
+
 /** Run the seed. */
 function sf_seed() {
 	if ( get_option( 'sf_seeded' ) ) {
@@ -88,7 +109,6 @@ function sf_seed() {
 		'retail'      => 'Retail',
 		'real-estate' => 'Real estate',
 		'finance'     => 'Finance',
-		'hospitality' => 'Hospitality',
 		'ai-apps'     => 'AI apps',
 	);
 	foreach ( $types as $slug => $name ) {
@@ -99,37 +119,24 @@ function sf_seed() {
 
 	// 2. Projects.
 	$projects = array(
-		array( 'ManilaMed', 1, array( 'healthcare' ), 'img/shots/manilamed.webp', 'ManilaMed – Medical Center Manila', 'Healthcare', '', 'WordPress · PHP · JavaScript', 'https://www.manilamed.com.ph/', 'A healthcare website showcasing hospital services, medical specialists and patient resources, built to help patients find the right care quickly.',
-			sf_case_body( 'A busy hospital needed patients to find services, specialists and resources quickly on any device without wading through outdated pages.', 'A responsive WordPress site with clear service and specialist sections, patient resources and an editor-friendly structure so the hospital team can publish updates themselves.', '[Edit: add a measurable result, e.g. faster load times, more inquiries or easier updates for staff.]' ) ),
-		array( 'RAW Juice Bar', 2, array( 'e-commerce', 'retail' ), 'img/shots/rawjuicebar.webp', 'RAW Juice Bar', 'Health and wellness e-commerce', '', 'WordPress · WooCommerce', 'https://rawjuicebar.ph/', 'An e-commerce website for natural juices, smoothies and wellness products, with a fresh look and a quick mobile checkout.',
-			sf_case_body( 'A growing wellness brand wanted to sell juices, smoothies and wellness products online with a look as fresh as the products.', 'A WooCommerce store with vibrant product pages, simple category browsing and a mobile-first checkout.', '[Edit: add a result, e.g. online orders per week or conversion improvements.]' ) ),
-		array( 'Rosen-Alp', 3, array( 'retail', 'e-commerce' ), 'img/lightbox-perfume.webp', 'Rosen-Alp', 'Fragrance and lifestyle retail', '', 'WordPress · WooCommerce', 'http://rosen-alp.com/', 'A retail website featuring perfumes, essential oils and personalized gifts, designed to feel as premium as the products.',
-			sf_case_body( 'A fragrance and lifestyle brand needed a premium online presence for perfumes, essential oils and personalized gifts.', 'An elegant retail site with rich product presentation, gift-focused navigation and responsive layouts.', '[Edit: add a result or client feedback.]' ) ),
-		array( 'Nicola Cerini', 4, array( 'e-commerce', 'retail' ), 'img/shots/nicolacerini.webp', 'Nicola Cerini', 'Fashion and accessories e-commerce', '', 'WordPress · WooCommerce', 'https://nicolacerini.com/', 'An e-commerce website showcasing designer bags, accessories and homewares with a clean, editorial shopping experience.',
+		array( 'Nicola Cerini', 1, array( 'e-commerce', 'retail' ), 'img/shots/nicolacerini.webp', 'Nicola Cerini', 'Fashion and accessories e-commerce', '', 'WordPress · WooCommerce', 'https://nicolacerini.com/', 'An e-commerce website showcasing designer bags, accessories and homewares with a clean, editorial shopping experience.',
 			sf_case_body( 'A designer brand needed an online store that matches the quality of its bags, accessories and homewares.', 'A clean, editorial WooCommerce experience with large imagery, refined typography and a smooth path to purchase.', '[Edit: add a result or client feedback.]' ) ),
-		array( 'Synergen', 10, array( 'healthcare' ), 'img/lightbox-medicine.webp', 'Synergen', 'Pharmaceutical', '', 'WordPress', '', 'A corporate website for a pharmaceutical company, presenting its products and credibility clearly.',
+		array( 'ManilaMed', 2, array( 'healthcare' ), 'img/shots/manilamed.webp', 'ManilaMed – Medical Center Manila', 'Healthcare', '', 'WordPress · PHP · JavaScript', 'https://www.manilamed.com.ph/', 'A healthcare website showcasing hospital services, medical specialists and patient resources, built to help patients find the right care quickly.',
+			sf_case_body( 'A busy hospital needed patients to find services, specialists and resources quickly on any device without wading through outdated pages.', 'A responsive WordPress site with clear service and specialist sections, patient resources and an editor-friendly structure so the hospital team can publish updates themselves.', '[Edit: add a measurable result, e.g. faster load times, more inquiries or easier updates for staff.]' ) ),
+		array( 'RAW Juice Bar', 3, array( 'e-commerce', 'retail' ), 'img/shots/rawjuicebar.webp', 'RAW Juice Bar', 'Health and wellness e-commerce', '', 'WordPress · WooCommerce', 'https://rawjuicebar.ph/', 'An e-commerce website for natural juices, smoothies and wellness products, with a fresh look and a quick mobile checkout.',
+			sf_case_body( 'A growing wellness brand wanted to sell juices, smoothies and wellness products online with a look as fresh as the products.', 'A WooCommerce store with vibrant product pages, simple category browsing and a mobile-first checkout.', '[Edit: add a result, e.g. online orders per week or conversion improvements.]' ) ),
+		array( 'Rosen-Alp', 4, array( 'retail', 'e-commerce' ), 'img/lightbox-perfume.webp', 'Rosen-Alp', 'Fragrance and lifestyle retail', '', 'WordPress · WooCommerce', 'http://rosen-alp.com/', 'A retail website featuring perfumes, essential oils and personalized gifts, designed to feel as premium as the products.',
+			sf_case_body( 'A fragrance and lifestyle brand needed a premium online presence for perfumes, essential oils and personalized gifts.', 'An elegant retail site with rich product presentation, gift-focused navigation and responsive layouts.', '[Edit: add a result or client feedback.]' ) ),
+		array( 'Synergen', 10, array( 'healthcare' ), 'img/lightbox-medicine.webp', 'Synergen', 'Pharmaceutical', '', 'WordPress', 'https://ph.synergenpharma.com/home/', 'A corporate website for a pharmaceutical company, presenting its products and credibility clearly.',
 			sf_case_body( 'A pharmaceutical company needed a trustworthy corporate site to present its products and company profile.', 'A clean, responsive WordPress site with product information and company sections.', '[Edit: add details or outcome.]' ) ),
-		array( 'Alpina Heights', 11, array( 'real-estate' ), 'img/lightbox-real-state.webp', 'Alpina Heights', 'Real estate', '', 'WordPress', '', 'A real estate website presenting a residential development with amenities, galleries and inquiry paths.',
+		array( 'Alpina Heights', 11, array( 'real-estate' ), 'img/lightbox-real-state.webp', 'Alpina Heights', 'Real estate', '', 'WordPress', 'https://www.alpinaheights.com/', 'A real estate website presenting a residential development with amenities, galleries and inquiry paths.',
 			sf_case_body( 'A residential development needed to showcase units and amenities and turn visitors into inquiries.', 'A visual WordPress site with galleries, amenities and clear inquiry calls to action.', '[Edit: add details or outcome.]' ) ),
 		array( 'PhilLife', 12, array( 'finance' ), 'img/lightbox-insurance.webp', 'PhilLife', 'Insurance', '', 'WordPress', '', 'An insurance website explaining plans and building trust with prospective clients.',
 			sf_case_body( 'An insurance brand needed to explain plans simply and build trust online.', 'A structured, responsive WordPress site with plan overviews and contact paths.', '[Edit: add details or outcome.]' ) ),
-		array( 'Astrotel', 13, array( 'hospitality' ), 'img/lightbox-hotel.webp', 'Astrotel', 'Hotel and hospitality', '', 'WordPress', '', 'A hotel website with rooms, amenities and an easy path to booking inquiries.',
-			sf_case_body( 'A hotel needed to show rooms and amenities attractively and drive booking inquiries.', 'An image-led WordPress site with room details, amenities and booking calls to action.', '[Edit: add details or outcome.]' ) ),
-		array( 'Rare Earth Asia', 14, array( 'finance' ), 'img/lightbox-cryptocurrency.webp', 'Rare Earth Asia', 'Cryptocurrency', '', 'WordPress', '', 'A cryptocurrency project website explaining the offering with a modern, credible design.',
-			sf_case_body( 'A crypto project needed a modern, credible website to explain its offering.', 'A modern WordPress site with clear information architecture and responsive design.', '[Edit: add details or outcome.]' ) ),
-		array( 'JCash', 15, array( 'finance' ), 'img/lightbox-investment.webp', 'JCash', 'Business consulting and investment', '', 'WordPress', '', 'A business consulting and investment website presenting services and expertise.',
+		array( 'JCash', 15, array( 'finance' ), 'img/lightbox-investment.webp', 'JCash', 'Business consulting and investment', '', 'WordPress', 'https://jcashinc.com/', 'A business consulting and investment website presenting services and expertise.',
 			sf_case_body( 'A consulting and investment firm needed a professional site that presents its services and expertise.', 'A professional WordPress site with service pages and lead-focused contact paths.', '[Edit: add details or outcome.]' ) ),
 		// Apps.
-		array( 'Allie\'s Dessert House', 20, array( 'ai-apps' ), 'img/shots/allies.webp', 'Allie\'s Dessert House', 'Restaurant website', 'SiteFlicker', 'HTML · CSS · JavaScript · AI-assisted', 'https://siteflicker.com/allies', 'A restaurant website for a dessert house, with a mouth-watering menu and quick contact.',
-			sf_app_body( 'A restaurant website for a dessert house that shows the menu beautifully and makes it easy to order or get in touch.', array( 'Menu-first, mobile-friendly design', 'Fast static build', 'Pairs with Allie\'s POS' ) ) ),
-		array( 'Allie\'s POS', 21, array( 'ai-apps' ), 'img/shots/allies-pos.webp', 'Allie\'s POS', 'Point-of-sale system', 'SiteFlicker', 'JavaScript · AI-assisted', 'https://siteflicker.com/allies-pos/', 'A browser-based point-of-sale system for a small food business: orders, totals and receipts.',
-			sf_app_body( 'A point-of-sale system that runs in the browser so a small food business can take orders, total them and print receipts.', array( 'Order entry and totals', 'Works on tablets and laptops', 'No install needed' ) ) ),
-		array( 'Image Optimizer', 22, array( 'ai-apps' ), 'img/shots/image-optimizer.webp', 'Image Optimizer', 'Image optimization tool', 'SiteFlicker', 'JavaScript · AI-assisted', 'https://www.siteflicker.com/image-optimizer', 'A web tool that compresses and resizes images for faster websites, right in the browser.',
-			sf_app_body( 'A browser tool that compresses and resizes images so websites load faster.', array( 'In-browser processing', 'Resize and compress', 'Built for web performance' ) ) ),
-		array( 'Snap Local', 23, array( 'ai-apps' ), 'img/shots/snap-local.webp', 'Snap Local', 'Screen capture and recording tool', 'SiteFlicker', 'JavaScript · AI-assisted', 'https://siteflicker.com/snap-local', 'A screen capture and recording tool that keeps everything local and private.',
-			sf_app_body( 'A screen capture and recording tool that runs locally, so your recordings stay on your machine.', array( 'Capture and record', 'Local-first and private', 'Simple, fast UI' ) ) ),
-		array( 'Luma', 24, array( 'ai-apps' ), 'img/shots/luma.webp', 'Luma', 'Screen brightness and eye comfort tool', 'SiteFlicker', 'JavaScript · AI-assisted', 'https://siteflicker.com/luma/', 'A screen brightness and eye comfort tool for long working sessions.',
-			sf_app_body( 'A screen brightness and eye-comfort tool for long working sessions at the screen.', array( 'Dim and warm the screen', 'Eye-comfort presets', 'Lightweight' ) ) ),
+		array( 'Allie\'s POS', 20, array( 'ai-apps' ), 'img/shots/allies-pos.webp', 'Allie\'s POS', 'Android point-of-sale app', 'SiteFlicker', 'Kotlin · Android · AI-assisted', 'https://www.siteflicker.com/allies-pos/', sf_pos_excerpt(), sf_pos_body() ),
 	);
 	foreach ( $projects as $p ) {
 		if ( get_page_by_path( sanitize_title( $p[0] ), OBJECT, 'project' ) ) {

@@ -208,6 +208,18 @@ function sf_legacy_redirects() {
 		'old/ssl-integration-makes-website-secure'                => '/how-ssl-keeps-your-website-and-your-customers-secure/',
 		'old/maximize-brand-social-media'                         => '/grow-your-brand-with-social-media-and-a-website-that-backs-it-up/',
 		'old/responsive-design-support-going-change-game-website' => '/why-responsive-design-wins-customers/',
+		// Projects, a category and app folders removed in 1.5.0 (folders redirect once deleted on the server).
+		'work/image-optimizer'        => '/work/',
+		'work/snap-local'             => '/work/',
+		'work/luma'                   => '/work/',
+		'work/allies-dessert-house'   => '/work/',
+		'work/astrotel'               => '/work/',
+		'work/rare-earth-asia'        => '/work/',
+		'work-type/hospitality'       => '/work/',
+		'image-optimizer'             => '/work/',
+		'snap-local'                  => '/work/',
+		'luma'                        => '/work/',
+		'allies'                      => '/work/',
 		'how-ssl-integration-makes-your-website-more-secure' => '/how-ssl-keeps-your-website-and-your-customers-secure/',
 		'maximize-your-brand-through-the-social-media'       => '/grow-your-brand-with-social-media-and-a-website-that-backs-it-up/',
 		'how-is-responsive-design-support-is-going-to-change-the-game-in-your-website' => '/why-responsive-design-wins-customers/',
@@ -216,7 +228,8 @@ function sf_legacy_redirects() {
 add_action(
 	'template_redirect',
 	function () {
-		if ( ! is_404() ) {
+		// An emptied project type still answers 200, so it is checked as well as real 404s.
+		if ( ! is_404() && ! ( is_tax( 'project_type' ) && ! have_posts() ) ) {
 			return;
 		}
 		$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
@@ -258,7 +271,7 @@ function sf_meta_description() {
 		return sprintf( __( 'Articles about %s from the SiteFlicker blog by John Ray Portuguez.', 'siteflicker' ), $term->name );
 	}
 	if ( is_post_type_archive( 'project' ) ) {
-		return __( 'Selected work by John Ray Portuguez: healthcare, e-commerce and retail websites plus independent AI-assisted apps.', 'siteflicker' );
+		return __( 'Selected work by John Ray Portuguez: healthcare, e-commerce and retail websites plus an Android point-of-sale app.', 'siteflicker' );
 	}
 	return $default;
 }
@@ -525,7 +538,7 @@ add_filter(
 );
 
 /*
- * Keep app card text (Image Optimizer, Snap Local...) out of Google's result descriptions.
+ * Keep app card text out of Google's result descriptions.
  * The cards stay visible to visitors, and the pages stay in the index.
  */
 add_filter(
@@ -545,11 +558,11 @@ add_filter(
 	}
 );
 
-/* The game cards on the home page stay out of Google's result descriptions too. */
+/* The game cards and the app feature on the home page stay out of Google's result descriptions too. */
 add_filter(
 	'render_block_core/group',
 	function ( $html, $block ) {
-		if ( false === strpos( $block['attrs']['className'] ?? '', 'sf-games' ) ) {
+		if ( ! preg_match( '/\bsf-(games|app-feature)\b/', $block['attrs']['className'] ?? '' ) ) {
 			return $html;
 		}
 		$tags = new WP_HTML_Tag_Processor( $html );

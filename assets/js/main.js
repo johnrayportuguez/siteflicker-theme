@@ -323,24 +323,47 @@
 		while (scope && scope !== d.body && !scope.querySelector('.wp-block-post-template, .is-style-glass-card:not(.is-style-filter-chips *)')) { scope = scope.parentElement; }
 		if (!scope) { return; }
 		var btns = $('.wp-block-button', group);
+		var status = d.createElement('p');
+		status.className = 'screen-reader-text'; status.setAttribute('role', 'status');
+		group.after(status);
 		btns.forEach(function (bw, i) {
 			var a = bw.querySelector('.wp-block-button__link');
 			if (!a) { return; }
 			a.setAttribute('role', 'button');
 			a.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+			if (!a.hasAttribute('href')) {
+				a.tabIndex = 0;
+				a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } });
+			}
 			if (i === 0) { bw.classList.add('is-active'); }
 			a.addEventListener('click', function (e) {
 				e.preventDefault();
 				btns.forEach(function (x) { x.classList.toggle('is-active', x === bw); var l = x.querySelector('.wp-block-button__link'); if (l) { l.setAttribute('aria-pressed', x === bw ? 'true' : 'false'); } });
 				var key = a.textContent.trim().toLowerCase(), slug = key.replace(/[^a-z0-9]+/g, '-');
 				var items = $('.wp-block-post-template > li, .is-style-glass-card', scope).filter(function (it) { return !it.closest('.is-style-filter-chips') && !(it.matches('.is-style-glass-card') && it.closest('.wp-block-post-template')); });
+				// Project grids collapse to the matching cards; other groups (resume skills) only fade.
+				var grid = items.filter(function (it) { return it.parentElement.matches('.wp-block-post-template'); });
+				var from = grid.map(function (it) { return it.hidden ? null : it.getBoundingClientRect(); });
 				items.forEach(function (it) {
 					var hay = (it.className + ' ' + $('.is-style-tags, .taxonomy-project_type', it).map(function (t) { return t.textContent; }).join(' ')).toLowerCase();
 					var all = i === 0 || key === 'all';
 					var hit = all || hay.indexOf(key) > -1 || hay.indexOf('project_type-' + slug) > -1;
+					if (grid.indexOf(it) > -1) { it.hidden = !hit; return; }
 					var card = it.matches('.is-style-glass-card') ? it : it.querySelector('.is-style-glass-card') || it;
 					card.classList.toggle('is-dim', !hit);
 					card.classList.toggle('is-hit', hit && !all);
+				});
+				if (!grid.length) { return; }
+				var shown = grid.filter(function (it) { return !it.hidden; });
+				status.textContent = shown.length + (shown.length === 1 ? ' project shown' : ' projects shown');
+				if (w.matchMedia('(prefers-reduced-motion: reduce)').matches || !d.body.animate) { return; }
+				grid.forEach(function (it, n) {
+					if (it.hidden) { return; }
+					var to = it.getBoundingClientRect(), was = from[n];
+					it.animate(was
+						? [{ transform: 'translate(' + (was.left - to.left) + 'px,' + (was.top - to.top) + 'px)' }, { transform: 'none' }]
+						: [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }],
+					{ duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
 				});
 			});
 		});

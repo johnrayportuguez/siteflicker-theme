@@ -216,7 +216,7 @@ function sf_section_hero() {
 		array(
 			'help — try: skills, projects, experience, ai, hire, contact',
 			'skills — HTML5 · CSS3 · JavaScript · PHP · MySQL · WordPress · WooCommerce · Figma · AI-assisted dev',
-			'projects — ManilaMed, RAW Juice Bar, Rosen-Alp, Nicola Cerini + 5 AI-built apps → <a href="/work/">/work</a>',
+			'projects — Nicola Cerini, ManilaMed, RAW Juice Bar, Rosen-Alp + an Android POS app → <a href="/work/">/work</a>',
 			'experience — 11+ yrs · Nexcess · BuddyBoss · Vision TV PH · Sunday Studio · Sourcefit · Comm&amp;Sense → <a href="/resume/">/resume</a>',
 			'ai — I build with Claude, OpenAI Codex and Devin AI: prompt engineering + rapid prototyping',
 			'hire — Available now for full-time and freelance work → <a href="/contact/">/contact</a>',
@@ -245,7 +245,7 @@ function sf_section_stats() {
 	return sf_section(
 		'Stats',
 		sf_group(
-			sf_stat( '11+', 'years building for the web' ) . sf_stat( '7', 'companies and teams', 'cyan' ) . sf_stat( '10+', 'client websites shipped', 'violet' ) . sf_stat( '5', 'independent AI-assisted apps' ),
+			sf_stat( '11+', 'years building for the web' ) . sf_stat( '7', 'companies and teams', 'cyan' ) . sf_stat( '10+', 'client websites shipped', 'violet' ) . sf_stat( (string) count( sf_games() ), 'browser games to play' ),
 			array( 'layout' => 'grid', 'min' => '12rem', 'cols' => 4, 'gap' => '20', 'name' => 'Stat tiles' )
 		),
 		array( 'pad' => array( '20', '20' ) )
@@ -273,7 +273,7 @@ function sf_section_services( $full = false ) {
 		array( 'shield', 'Care and maintenance', 'Updates, backups, security hardening, QA testing and fast fixes when something breaks.', 'Maintenance · QA · Git', '/services/website-maintenance-repair/' ),
 	);
 	if ( $full ) {
-		$cards[] = array( 'ai', 'AI-assisted apps', 'Rapid prototypes and tools built with Claude, OpenAI Codex and Devin AI: POS systems, utilities and web games.', 'AI · Prompt engineering' );
+		$cards[] = array( 'ai', 'AI-assisted apps', 'Rapid prototypes and tools built with Claude, OpenAI Codex and Devin AI, such as an Android point-of-sale app and web games.', 'AI · Prompt engineering' );
 		$cards[] = array( 'bug', 'Debugging and rescue', 'Complex bugs, plugin conflicts and broken deployments, traced and fixed with care.', 'Debugging · Troubleshooting', '/services/website-maintenance-repair/' );
 	}
 	$grid = '';
@@ -298,7 +298,7 @@ function sf_section_services( $full = false ) {
 function sf_section_featured_work() {
 	$head = sf_cols(
 		array(
-			array( sf_head( 'ls ./work --featured', 'Selected client work', 'Healthcare, wellness, fragrance and fashion sites. Hover a card to scroll the full page.' ), '75%', array( 'valign' => 'center' ) ),
+			array( sf_head( 'ls ./work --featured', 'Selected client work', 'Fashion, healthcare, wellness and fragrance sites. Hover a card to scroll the full page.' ), '75%', array( 'valign' => 'center' ) ),
 			array( sf_bot( 'cartie', '170px', array( 'align' => 'center' ) ), '25%', array( 'valign' => 'center', 'class' => 'sf-hide-mobile' ) ),
 		),
 		array( 'valign' => 'center', 'name' => 'Work heading' )
@@ -306,21 +306,51 @@ function sf_section_featured_work() {
 	return sf_section(
 		'Featured work',
 		$head
-		. sf_query_projects( array( 'per' => 4, 'terms' => array( 'healthcare', 'e-commerce', 'retail', 'real-estate', 'finance', 'hospitality' ), 'min' => '24rem', 'cols' => 2, 'name' => 'Featured projects', 'id' => 11 ) )
+		. sf_query_projects( array( 'per' => 4, 'terms' => array( 'healthcare', 'e-commerce', 'retail', 'real-estate', 'finance' ), 'min' => '24rem', 'cols' => 2, 'name' => 'Featured projects', 'id' => 11 ) )
 		. sf_buttons( array( array( 'ls ./work --all', '/work/', array( 'style' => 'glass-pill', 'class' => 'sf-icon-arrow' ) ) ), array( 'justify' => 'center' ) )
 	);
 }
 
-/** AI apps. */
+/** Allie's POS, shown as one wide feature. */
 function sf_section_ai_apps() {
+	$url  = 'https://www.siteflicker.com/allies-pos/';
+	$text = sf_p( 'Android · works offline', array( 'class' => 'is-style-tags' ) )
+		. sf_h( sf_a( '/work/allies-pos/', 'Allie\'s POS' ), array( 'level' => 3, 'size' => 'x-large' ) )
+		. sf_p( 'A point-of-sale app for a dessert restaurant. Staff take the order, record the payment and print the receipt and kitchen slips from one handheld device, even with no internet.' )
+		. sf_list(
+			array(
+				'Dine-in, take-out, delivery and pick-up orders',
+				'Separate slips for each kitchen station',
+				'Ingredient stock with low-stock alerts',
+				'Daily sales, expenses and net sales',
+				'Staff attendance and automatic local backups',
+			)
+		)
+		. sf_buttons(
+			array(
+				array( 'see the app', $url, array( 'class' => 'sf-icon-external', 'target' => 1 ) ),
+				array( 'read the project', '/work/allies-pos/', array( 'style' => 'glass-pill', 'class' => 'sf-icon-arrow' ) ),
+			),
+			array( 'name' => 'App buttons' )
+		);
+	$feature = sf_group(
+		sf_cols(
+			array(
+				array( sf_img( sf_asset( 'img/allies-pos-app.webp' ), array( 'class' => 'sf-app-shot', 'alt' => 'Allie\'s POS on Android: the menu, sales and attendance screens', 'name' => 'Picture: Allie\'s POS' ) ), '52%', array( 'valign' => 'center' ) ),
+				array( $text, '48%', array( 'valign' => 'center' ) ),
+			),
+			array( 'valign' => 'center', 'gap' => '50' )
+		),
+		array( 'class' => 'is-style-glass-card sf-app-feature', 'padx' => '40', 'layout' => 'default', 'name' => 'App feature: Allie\'s POS' )
+	);
 	$head = sf_cols(
 		array(
-			array( sf_head( 'ls ./ai-projects', 'Independent and AI-assisted apps', 'Things I build on my own using AI-assisted workflows with Claude, OpenAI Codex and Devin AI. Each one is live, so try them.' ), '75%', array( 'valign' => 'center' ) ),
+			array( sf_head( 'ls ./apps', 'An Android app I built', 'I build apps on my own using AI-assisted workflows with Claude, OpenAI Codex and Devin AI. This one is for a restaurant counter.' ), '75%', array( 'valign' => 'center' ) ),
 			array( sf_bot( 'spark', '170px', array( 'align' => 'center' ) ), '25%', array( 'valign' => 'center', 'class' => 'sf-hide-mobile' ) ),
 		),
-		array( 'valign' => 'center', 'name' => 'AI heading' )
+		array( 'valign' => 'center', 'name' => 'Apps heading' )
 	);
-	return sf_section( 'AI apps', $head . sf_query_projects( array( 'per' => 6, 'terms' => array( 'ai-apps' ), 'kind' => 'app', 'min' => '17rem', 'name' => 'AI apps', 'id' => 12 ) ) );
+	return sf_section( 'AI apps', $head . $feature );
 }
 
 /** Games on siteflicker.com/games/: folder, picture, name, one line, players. */
@@ -503,12 +533,11 @@ function sf_page_work() {
 			array( 'Retail', null ),
 			array( 'Real estate', null ),
 			array( 'Finance', null ),
-			array( 'Hospitality', null ),
 			array( 'AI apps', null ),
 		),
 		array( 'class' => 'is-style-filter-chips', 'name' => 'Filter chips (labels must match project types)' )
 	);
-	return sf_page_header( 'ls ./work --all', 'Website design and development portfolio', 'WordPress websites I\'ve designed and developed for clients in healthcare, e-commerce, retail, real estate and finance, in the Philippines and abroad, plus my own AI-assisted apps. Filter by industry, and hover a card to scroll the page.', 'cartie' )
+	return sf_page_header( 'ls ./work --all', 'Website design and development portfolio', 'WordPress websites I\'ve designed and developed for clients in healthcare, e-commerce, retail, real estate and finance, in the Philippines and abroad, plus an Android point-of-sale app. Pick an industry to see only that work, and hover a card to scroll the page.', 'cartie' )
 		. sf_section( 'All projects', $chips . sf_spacer( '1rem' ) . sf_query_projects( array( 'per' => 30, 'min' => '20rem', 'name' => 'All projects', 'id' => 21 ) ), array( 'pad' => array( '20', '60' ) ) )
 		. sf_section_cta();
 }
@@ -517,7 +546,7 @@ function sf_page_about() {
 	$story  = sf_p( 'whoami', array( 'class' => 'is-style-prompt' ) );
 	$story .= sf_h( 'Hi, I\'m John Ray', array( 'level' => 1 ) );
 	$story .= sf_p( 'I\'m a senior front-end and WordPress web developer based in Mandaluyong, Metro Manila, Philippines, with more than 11 years in WordPress. I started building sites for local businesses in 2015 and went on to agency work at Comm&amp;Sense, Sourcefit and Sunday Studio. Then came product engineering: five years building plugins and features at BuddyBoss, and senior plugin work at Nexcess.', array( 'size' => 'large' ) );
-	$story .= sf_p( 'Through it all I\'ve kept SiteFlicker going, turning designs into fast, editable WordPress sites for clients. Lately I\'ve been building independent apps with AI-assisted workflows using Claude, OpenAI Codex and Devin AI, from a restaurant POS to a browser strategy game.' );
+	$story .= sf_p( 'Through it all I\'ve kept SiteFlicker going, turning designs into fast, editable WordPress sites for clients. Lately I\'ve been building independent apps with AI-assisted workflows using Claude, OpenAI Codex and Devin AI, from an Android point-of-sale app for a restaurant to browser games.' );
 	$story .= sf_list( array( 'Manila, PH · GMT+8', 'Remote-ready', '11+ years', 'BS Computer Science, EARIST', 'Freelance and full-time' ), array( 'class' => 'is-style-chips', 'name' => 'Quick facts' ) );
 	$how    = sf_group(
 		sf_card( 'terminal', 'Clean, editable builds', 'Native blocks, sensible structure and no lock-in. Your team can edit text, images and links without calling me.' )
@@ -596,20 +625,20 @@ function sf_page_resume() {
 		sf_h( 'Select website projects', array( 'level' => 3, 'class' => 'sf-icon-laptop', 'size' => 'large' ) )
 		. sf_list(
 			array(
+				'<a href="https://nicolacerini.com/" target="_blank" rel="noreferrer noopener">Nicola Cerini</a> · fashion and accessories e-commerce',
 				'<a href="https://www.manilamed.com.ph/" target="_blank" rel="noreferrer noopener">ManilaMed</a> · healthcare and hospital',
 				'<a href="https://rawjuicebar.ph/" target="_blank" rel="noreferrer noopener">RAW Juice Bar</a> · health and wellness e-commerce',
 				'<a href="http://rosen-alp.com/" target="_blank" rel="noreferrer noopener">Rosen-Alp</a> · fragrance and lifestyle retail',
-				'<a href="https://nicolacerini.com/" target="_blank" rel="noreferrer noopener">Nicola Cerini</a> · fashion and accessories e-commerce',
+				'<a href="https://ph.synergenpharma.com/home/" target="_blank" rel="noreferrer noopener">Synergen</a> · pharmaceutical',
+				'<a href="https://www.alpinaheights.com/" target="_blank" rel="noreferrer noopener">Alpina Heights</a> · real estate',
+				'<a href="https://jcashinc.com/" target="_blank" rel="noreferrer noopener">JCash</a> · business consulting and investment',
 			)
 		)
 		. sf_h( 'Independent and AI-assisted projects', array( 'level' => 3, 'class' => 'sf-icon-ai', 'size' => 'large' ) )
 		. sf_list(
 			array(
-				'<a href="https://siteflicker.com/allies" target="_blank" rel="noreferrer noopener">Allie\'s Dessert House</a> · restaurant website',
-				'<a href="https://siteflicker.com/allies-pos/" target="_blank" rel="noreferrer noopener">Allie\'s POS</a> · point-of-sale system',
-				'<a href="https://www.siteflicker.com/image-optimizer" target="_blank" rel="noreferrer noopener">Image Optimizer</a> · image optimization tool',
-				'<a href="https://siteflicker.com/snap-local" target="_blank" rel="noreferrer noopener">Snap Local</a> · screen capture and recording',
-				'<a href="https://siteflicker.com/luma/" target="_blank" rel="noreferrer noopener">Luma</a> · screen brightness and eye comfort',
+				'<a href="https://www.siteflicker.com/allies-pos/" target="_blank" rel="noreferrer noopener">Allie\'s POS</a> · offline Android point-of-sale app',
+				'<a href="https://siteflicker.com/games/" target="_blank" rel="noreferrer noopener">SiteFlicker Games</a> · browser games to play alone or with friends',
 			)
 		),
 		array( 'class' => 'is-style-glass-card', 'padx' => '30', 'gap' => '20', 'layout' => 'default', 'name' => 'Projects list' )

@@ -227,7 +227,7 @@ function sf_page_lp_wordpress() {
 		)
 		. sf_p( "A typical business site takes 2–4 weeks. What usually slows things down is content, so it helps to collect your photos, service list and contact details early. My " . sf_a( '/wordpress-website-design-for-small-businesses-in-the-philippines/', 'guide to small business websites' ) . " lists what to prepare." )
 	)
-	. sf_lp_projects( 'WordPress sites I have worked on', "Healthcare and property sites, each with the challenge and how it was solved.", array( 'healthcare', 'real-estate', 'hospitality' ), 201 )
+	. sf_lp_projects( 'WordPress sites I have worked on', "Healthcare and property sites, each with the challenge and how it was solved.", array( 'healthcare', 'real-estate' ), 201 )
 	. sf_lp_faq(
 		'WordPress questions',
 		array(
@@ -706,7 +706,7 @@ function sf_page_lp_bgc() {
 		sf_lp_paras(
 			array(
 				"Some companies hand me the whole website. Others already have developers and need senior front-end or WordPress help for a few weeks. I'm comfortable with both: Git, code review, tickets and written updates are how I normally work.",
-				"I also build small tools with AI assistance, including a point-of-sale system and an image optimizer you can " . sf_a( '/work-type/ai-apps/', 'try in your browser' ) . ". It's a quick way to test an idea before committing a full budget to it.",
+				"I also build apps with AI assistance, including an offline " . sf_a( '/work/allies-pos/', 'Android point-of-sale app' ) . " and browser games. It's a quick way to test an idea before committing a full budget to it.",
 				"Everything runs online by default, and I can travel from Mandaluyong for a kickoff or workshop when it's arranged ahead.",
 			)
 		)
@@ -774,7 +774,7 @@ function sf_page_lp_ortigas() {
 			)
 		)
 	)
-	. sf_lp_projects( 'Property, insurance and hotel work', "Sites built to explain an offer clearly and bring in enquiries.", array( 'real-estate', 'hospitality', 'finance' ), 214 )
+	. sf_lp_projects( 'Property, insurance and consulting work', "Sites built to explain an offer clearly and bring in enquiries.", array( 'real-estate', 'finance' ), 214 )
 	. sf_lp_faq(
 		'Questions from Ortigas and Pasig businesses',
 		array(
