@@ -562,7 +562,7 @@ add_filter(
 add_filter(
 	'render_block_core/group',
 	function ( $html, $block ) {
-		if ( ! preg_match( '/\bsf-(games|app-feature)\b/', $block['attrs']['className'] ?? '' ) ) {
+		if ( ! preg_match( '/\bsf-(games|apps)\b/', $block['attrs']['className'] ?? '' ) ) {
 			return $html;
 		}
 		$tags = new WP_HTML_Tag_Processor( $html );

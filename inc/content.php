@@ -216,7 +216,7 @@ function sf_section_hero() {
 		array(
 			'help — try: skills, projects, experience, ai, hire, contact',
 			'skills — HTML5 · CSS3 · JavaScript · PHP · MySQL · WordPress · WooCommerce · Figma · AI-assisted dev',
-			'projects — Nicola Cerini, ManilaMed, RAW Juice Bar, Rosen-Alp + an Android POS app → <a href="/work/">/work</a>',
+			'projects — Nicola Cerini, ManilaMed, RAW Juice Bar, Rosen-Alp + 2 Android apps → <a href="/work/">/work</a>',
 			'experience — 11+ yrs · Nexcess · BuddyBoss · Vision TV PH · Sunday Studio · Sourcefit · Comm&amp;Sense → <a href="/resume/">/resume</a>',
 			'ai — I build with Claude, OpenAI Codex and Devin AI: prompt engineering + rapid prototyping',
 			'hire — Available now for full-time and freelance work → <a href="/contact/">/contact</a>',
@@ -311,58 +311,77 @@ function sf_section_featured_work() {
 	);
 }
 
-/** Allie's POS, shown as one wide feature. */
-function sf_section_ai_apps() {
-	$url  = 'https://www.siteflicker.com/allies-pos/';
-	$text = sf_p( 'Android · works offline', array( 'class' => 'is-style-tags' ) )
-		. sf_h( sf_a( '/work/allies-pos/', 'Allie\'s POS' ), array( 'level' => 3, 'size' => 'x-large' ) )
-		. sf_p( 'A point-of-sale app for a dessert restaurant. Staff take the order, record the payment and print the receipt and kitchen slips from one handheld device, even with no internet.' )
-		. sf_list(
-			array(
-				'Dine-in, take-out, delivery and pick-up orders',
-				'Separate slips for each kitchen station',
-				'Ingredient stock with low-stock alerts',
-				'Daily sales, expenses and net sales',
-				'Staff attendance and automatic local backups',
-			)
-		)
+/**
+ * One app card: picture, label, name, text, points and buttons.
+ *
+ * @param array $a name, slug, picture, alt, label, text, points, button.
+ */
+function sf_app_card( $a ) {
+	$project = '/work/' . $a['slug'] . '/';
+	return sf_group(
+		sf_img( sf_asset( 'img/' . $a['picture'] ), array( 'class' => 'sf-app-shot', 'alt' => $a['alt'], 'name' => 'Picture: ' . $a['name'] ) )
+		. sf_p( $a['label'], array( 'class' => 'is-style-tags' ) )
+		. sf_h( sf_a( $project, $a['name'] ), array( 'level' => 3, 'size' => 'x-large' ) )
+		. sf_p( $a['text'] )
+		. sf_list( $a['points'] )
 		. sf_buttons(
 			array(
-				array( 'see the app', $url, array( 'class' => 'sf-icon-external', 'target' => 1 ) ),
-				array( 'read the project', '/work/allies-pos/', array( 'style' => 'glass-pill', 'class' => 'sf-icon-arrow' ) ),
+				array( $a['button'][0], $a['button'][1], array( 'class' => 'sf-icon-external', 'target' => 1 ) ),
+				array( 'read the project', $project, array( 'style' => 'glass-pill', 'class' => 'sf-icon-arrow' ) ),
 			),
 			array( 'name' => 'App buttons' )
-		);
-	$feature = sf_group(
-		sf_cols(
-			array(
-				array( sf_img( sf_asset( 'img/allies-pos-app.webp' ), array( 'class' => 'sf-app-shot', 'alt' => 'Allie\'s POS on Android: the menu, sales and attendance screens', 'name' => 'Picture: Allie\'s POS' ) ), '52%', array( 'valign' => 'center' ) ),
-				array( $text, '48%', array( 'valign' => 'center' ) ),
-			),
-			array( 'valign' => 'center', 'gap' => '50' )
 		),
-		array( 'class' => 'is-style-glass-card sf-app-feature', 'padx' => '40', 'layout' => 'default', 'name' => 'App feature: Allie\'s POS' )
+		array( 'class' => 'is-style-glass-card', 'padx' => '30', 'layout' => 'default', 'name' => 'App: ' . $a['name'] )
+	);
+}
+
+/** Android apps, shown side by side. */
+function sf_section_ai_apps() {
+	$cards = sf_app_card(
+		array(
+			'name'    => 'Allie\'s POS',
+			'slug'    => 'allies-pos',
+			'picture' => 'allies-pos-app.webp',
+			'alt'     => 'Allie\'s POS on Android: the menu, sales and attendance screens',
+			'label'   => 'Android · works offline',
+			'text'    => 'A point-of-sale app for a dessert restaurant. Staff take the order, record the payment and print the receipt from one handheld device.',
+			'points'  => array( 'Separate slips for each kitchen station', 'Ingredient stock with low-stock alerts', 'Daily sales, expenses and net sales' ),
+			'button'  => array( 'see the app', 'https://www.siteflicker.com/allies-pos/' ),
+		)
+	);
+	$cards .= sf_app_card(
+		array(
+			'name'    => 'Puffisle',
+			'slug'    => 'puffisle',
+			'picture' => 'puffisle-app.webp',
+			'alt'     => 'Puffisle on Android: a pet battle, a dragon on its island and a kraken on the beach',
+			'label'   => 'Android · on Google Play',
+			'text'    => 'A 3D pet game. Choose a mythical creature, look after it on its own island and watch it grow from a baby into an elder.',
+			'points'  => array( 'Ten creatures and five life stages', 'Eight mini-games, plus friendly battles', 'Plays offline, with no ads or purchases' ),
+			'button'  => array( 'get it on Google Play', 'https://play.google.com/store/apps/details?id=com.pocketling.game' ),
+		)
 	);
 	$head = sf_cols(
 		array(
-			array( sf_head( 'ls ./apps', 'An Android app I built', 'I build apps on my own using AI-assisted workflows with Claude, OpenAI Codex and Devin AI. This one is for a restaurant counter.' ), '75%', array( 'valign' => 'center' ) ),
+			array( sf_head( 'ls ./apps', 'Android apps I built', 'I build apps on my own using AI-assisted workflows with Claude, OpenAI Codex and Devin AI.' ), '75%', array( 'valign' => 'center' ) ),
 			array( sf_bot( 'spark', '170px', array( 'align' => 'center' ) ), '25%', array( 'valign' => 'center', 'class' => 'sf-hide-mobile' ) ),
 		),
 		array( 'valign' => 'center', 'name' => 'Apps heading' )
 	);
-	return sf_section( 'AI apps', $head . $feature );
+	return sf_section( 'AI apps', $head . sf_group( $cards, array( 'class' => 'sf-apps', 'layout' => 'grid', 'min' => '20rem', 'cols' => 2, 'gap' => '30', 'name' => 'App cards' ) ) );
 }
 
-/** Games on siteflicker.com/games/: folder, picture, name, one line, players. */
+/** Games, in the same order as siteflicker.com/games/: address on siteflicker.com, picture, name, one line, players. */
 function sf_games() {
 	return array(
-		array( 'uno', 'last-card', 'Last Card', 'Match colours, throw action cards and be the first to empty your hand.', '2–4 players or bots' ),
-		array( 'tower-bomb', 'tower-bomb', 'Tower Bomb', 'Build toy towers, then take turns bombing everybody else\'s.', '2–4 players or bots' ),
-		array( 'tank-hills', 'tank-hills', 'Tank Hills', 'Aim and fire over hills that break apart. Last tank standing wins.', '2–4 players or bots' ),
-		array( 'chess', 'chess', 'Dama &amp; Mate', 'Chess and Filipino dama on a 3D board, with lessons and puzzles.', '1–2 players' ),
-		array( 'jelly-brawl', 'jelly-brawl', 'Jelly Brawl', 'Pick a jelly hero, team up and break the enemy base.', '2–10 players or bots' ),
-		array( 'crumble-clash', 'crumble-clash', 'Crumble Clash', 'Charge, dash and knock your friends off a crumbling floor.', '2–10 players or bots' ),
-		array( 'deepwater', 'deepwater', 'Deepwater', 'Hide your fleet and sink everybody else\'s, one shot at a time.', '2–4 players or bots' ),
+		array( 'sladder', 'sladder', 'Sladder', 'Snakes and ladders gone silly. Stop the spinning die and don\'t get swallowed.', '2–10 players or bots' ),
+		array( 'games/una', 'una', 'UNA', 'Match colours, throw action cards and be the first to empty your hand.', '2–10 players or bots' ),
+		array( 'games/tower-bomb', 'tower-bomb', 'Tower Bomb', 'Build toy towers, then take turns bombing everybody else\'s.', '2–4 players or bots' ),
+		array( 'games/tank-hills', 'tank-hills', 'Tank Hills', 'Aim and fire over hills that break apart. Last tank standing wins.', '2–4 players or bots' ),
+		array( 'games/chess', 'chess', 'Dama &amp; Mate', 'Chess and Filipino dama on a 3D board, with lessons and puzzles.', '1–2 players' ),
+		array( 'games/jelly-brawl', 'jelly-brawl', 'Jelly Brawl', 'Pick a jelly hero, team up and break the enemy base.', '2–10 players or bots' ),
+		array( 'games/crumble-clash', 'crumble-clash', 'Crumble Clash', 'Charge, dash and knock your friends off a crumbling floor.', '2–10 players or bots' ),
+		array( 'games/deepwater', 'deepwater', 'Deepwater', 'Hide your fleet and sink everybody else\'s, one shot at a time.', '2–4 players or bots' ),
 	);
 }
 
@@ -371,7 +390,7 @@ function sf_section_games() {
 	$base  = 'https://siteflicker.com/games/';
 	$cards = '';
 	foreach ( sf_games() as $g ) {
-		$url    = $base . $g[0] . '/';
+		$url    = 'https://siteflicker.com/' . $g[0] . '/';
 		$cards .= sf_group(
 			sf_img( sf_asset( 'img/games/' . $g[1] . '.webp' ), array( 'class' => 'sf-game-shot', 'alt' => $g[2] . ' game', 'name' => 'Picture: ' . $g[2] ) )
 			. sf_h( '<a href="' . $url . '" target="_blank" rel="noreferrer noopener">' . $g[2] . '</a>', array( 'level' => 3, 'size' => 'large' ) )

@@ -1103,7 +1103,9 @@ section.is-layout-constrained:not([class*="wp-container-"]) > p.wp-block-paragra
 .sf-footer .wp-block-social-links .wp-block-social-link-anchor { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: inherit; }
 .sf-footer .wp-block-social-links .wp-block-social-link-anchor svg { width: 22px; height: 22px; color: currentColor; fill: currentColor; }
 
-/* Game cards */
+/* App and game cards */
+.sf-apps > .is-style-glass-card { display: flex; flex-direction: column; }
+.sf-apps > .is-style-glass-card > .wp-block-buttons { margin-top: auto; padding-top: 1rem; }
 .sf-games > .is-style-glass-card { display: flex; flex-direction: column; }
 .sf-games > .is-style-glass-card > .wp-block-buttons { margin-top: auto; padding-top: .75rem; }
 .sf-game-shot { margin: 0; }

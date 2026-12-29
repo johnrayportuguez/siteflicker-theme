@@ -321,7 +321,7 @@ add_filter(
 			return $html;
 		}
 		foreach ( sf_games() as $g ) {
-			if ( false !== strpos( $html, '/games/' . $g[0] . '/' ) ) {
+			if ( false !== strpos( $html, 'siteflicker.com/' . $g[0] . '/' ) ) {
 				/* translators: %s: game name. */
 				$label = sprintf( __( 'Play %s (opens in a new tab)', 'siteflicker' ), html_entity_decode( $g[2] ) );
 				return preg_replace( '/<a\s/', '<a aria-label="' . esc_attr( $label ) . '" ', $html, 1 );
