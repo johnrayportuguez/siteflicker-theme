@@ -1110,6 +1110,8 @@ section.is-layout-constrained:not([class*="wp-container-"]) > p.wp-block-paragra
 .sf-games > .is-style-glass-card > .wp-block-buttons { margin-top: auto; padding-top: .75rem; }
 .sf-game-shot { margin: 0; }
 .sf-game-shot img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; }
+.sf-games .sf-top-game { position: absolute; top: 1.6rem; left: 1.6rem; z-index: 1; margin: 0; padding: .3rem .7rem; border-radius: 8px; background: #3DDC97; color: #04291A; font: 600 .8rem/1.4 var(--wp--preset--font-family--mono, monospace); }
+html[data-theme="light"] .sf-games .sf-top-game { background: #08744A; color: #fff; }
 .sf-games h3 a { color: inherit; text-decoration: none; }
 .sf-games h3 a:hover, .sf-games h3 a:focus-visible { color: var(--sf-green); }
 

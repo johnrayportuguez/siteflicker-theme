@@ -332,3 +332,108 @@ add_filter(
 	10,
 	2
 );
+
+/*
+ * Home page games: most played first.
+ *
+ * The games count their own plays (siteflicker.com/games/plays.php) and keep daily totals in
+ * games-plays/plays.json, next to the public folder. The saved page keeps its own order; cards are
+ * sorted while the page is built. Without totals, sf_games() decides. Same rules as games/plays.php.
+ */
+function sf_games_ranked() {
+	static $ranked = null;
+	if ( null !== $ranked ) {
+		return $ranked;
+	}
+	$sum = array();
+	foreach ( sf_games() as $g ) {
+		$sum[ basename( $g[0] ) ] = 0;
+	}
+	$start = array_keys( $sum );
+	$file  = dirname( untrailingslashit( ABSPATH ) ) . '/games-plays/plays.json';
+	$all   = @is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore
+	$zone  = new DateTimeZone( 'Asia/Manila' );
+	$from  = ( new DateTimeImmutable( '-29 days', $zone ) )->format( 'Y-m-d' );
+	$to    = ( new DateTimeImmutable( 'now', $zone ) )->format( 'Y-m-d' );
+	foreach ( is_array( $all ) ? $all : array() as $day => $games ) {
+		if ( ! is_array( $games ) || (string) $day < $from || (string) $day > $to ) {
+			continue;
+		}
+		foreach ( $games as $game => $plays ) {
+			if ( isset( $sum[ $game ] ) && is_int( $plays ) && $plays > 0 ) {
+				$sum[ $game ] += $plays;
+			}
+		}
+	}
+	$order = $start;
+	usort(
+		$order,
+		function ( $a, $b ) use ( $sum ) {
+			return $sum[ $b ] <=> $sum[ $a ];
+		}
+	);
+	$first  = $sum[ $order[0] ];
+	$ranked = array(
+		'order' => $order,
+		'top'   => $first >= 10 && $first > $sum[ $order[1] ] ? $order[0] : '',
+	);
+	return $ranked;
+}
+
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		$class = ' ' . ( $block['attrs']['className'] ?? '' ) . ' ';
+
+		// The list: put the marked cards in order. It is built after its cards.
+		if ( false !== strpos( $class, ' sf-games ' ) ) {
+			if ( ! preg_match_all( '#<!--sf-game:([a-z0-9-]*)-->(.*?)<!--/sf-game-->#s', $html, $cards, PREG_SET_ORDER ) ) {
+				return $html;
+			}
+			$rank = array_flip( sf_games_ranked()['order'] );
+			usort(
+				$cards,
+				function ( $a, $b ) use ( $rank ) {
+					return ( $rank[ $a[1] ] ?? 99 ) <=> ( $rank[ $b[1] ] ?? 99 );
+				}
+			);
+			return preg_replace_callback(
+				'#<!--sf-game:[a-z0-9-]*-->.*?<!--/sf-game-->#s',
+				function () use ( &$cards ) {
+					return array_shift( $cards )[2];
+				},
+				$html
+			);
+		}
+
+		// One card: mark which game it is, and add the badge to the most played one.
+		if ( false !== strpos( $class, ' is-style-glass-card ' ) && false !== strpos( $html, 'sf-game-shot' ) ) {
+			$slug = '';
+			foreach ( sf_games() as $g ) {
+				if ( false !== strpos( $html, 'siteflicker.com/' . $g[0] . '/' ) ) {
+					$slug = basename( $g[0] );
+					break;
+				}
+			}
+			if ( '' !== $slug && sf_games_ranked()['top'] === $slug ) {
+				$html = preg_replace( '#</figure>#', '</figure><p class="sf-top-game">' . esc_html__( 'Most played', 'siteflicker' ) . '</p>', $html, 1 );
+			}
+			return '<!--sf-game:' . $slug . '-->' . $html . '<!--/sf-game-->';
+		}
+		return $html;
+	},
+	50,
+	2
+);
+
+/* The home page is saved for speed, so once an hour a new order (or badge) replaces the saved copy. */
+add_action(
+	'sf_cache_hourly',
+	function () {
+		$now = implode( ',', sf_games_ranked()['order'] ) . '|' . sf_games_ranked()['top'];
+		if ( get_option( 'sf_games_order' ) !== $now ) {
+			update_option( 'sf_games_order', $now, false ); // sf_ options clear the saved pages: see page-cache.php.
+		}
+	},
+	5
+);

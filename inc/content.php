@@ -371,7 +371,7 @@ function sf_section_ai_apps() {
 	return sf_section( 'AI apps', $head . sf_group( $cards, array( 'class' => 'sf-apps', 'layout' => 'grid', 'min' => '20rem', 'cols' => 2, 'gap' => '30', 'name' => 'App cards' ) ) );
 }
 
-/** Games, in the same order as siteflicker.com/games/: address on siteflicker.com, picture, name, one line, players. */
+/** Games. This order is the starting order and decides ties; sf_games_ranked() puts the most played first: address on siteflicker.com, picture, name, one line, players. */
 function sf_games() {
 	return array(
 		array( 'sladder', 'sladder', 'Sladder', 'Snakes and ladders gone silly. Stop the spinning die and don\'t get swallowed.', '2–10 players or bots' ),
