@@ -374,7 +374,7 @@ function sf_section_ai_apps() {
 /** Games. This order is the starting order and decides ties; sf_games_ranked() puts the most played first: address on siteflicker.com, picture, name, one line, players. */
 function sf_games() {
 	return array(
-		array( 'games/taya', 'taya', 'Taya!', 'The perya color game. Bet play money, pull the string and watch the dice tumble.', '1 player' ),
+		array( 'games/taya', 'taya', 'Taya!', 'Bet on the colors, pull the string and grab your rivals\' pesos. Play money only.', '2–10 players or bots' ),
 		array( 'sladder', 'sladder', 'Sladder', 'Snakes and ladders gone silly. Stop the spinning die and don\'t get swallowed.', '2–10 players or bots' ),
 		array( 'games/una', 'una', 'UNA', 'Match colours, throw action cards and be the first to empty your hand.', '2–10 players or bots' ),
 		array( 'games/tower-bomb', 'tower-bomb', 'Tower Bomb', 'Build toy towers, then take turns bombing everybody else\'s.', '2–4 players or bots' ),
