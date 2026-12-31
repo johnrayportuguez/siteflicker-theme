@@ -222,3 +222,48 @@ add_action(
 	},
 	100
 );
+
+/**
+ * Hourly: publish scheduled posts that missed their time.
+ *
+ * WordPress gives each scheduled post a one-off job. If that job is lost, the post waits forever
+ * ("Missed schedule"). This runs whether or not the page cache is on.
+ */
+add_action(
+	'init',
+	function () {
+		if ( ! wp_next_scheduled( 'sf_late_posts' ) ) {
+			wp_schedule_event( time() + 5 * MINUTE_IN_SECONDS, 'hourly', 'sf_late_posts' );
+		}
+	}
+);
+add_action(
+	'sf_late_posts',
+	function () {
+		$late = get_posts(
+			array(
+				'post_type'   => 'post',
+				'post_status' => 'future',
+				'numberposts' => 3,
+				'orderby'     => 'date',
+				'order'       => 'ASC',
+				'fields'      => 'ids',
+				'date_query'  => array(
+					array(
+						'column' => 'post_date_gmt',
+						'before' => gmdate( 'Y-m-d H:i:s', time() - 2 * MINUTE_IN_SECONDS ),
+					),
+				),
+			)
+		);
+		foreach ( $late as $id ) {
+			wp_publish_post( $id );
+		}
+	}
+);
+add_action(
+	'switch_theme',
+	function () {
+		wp_clear_scheduled_hook( 'sf_late_posts' );
+	}
+);
