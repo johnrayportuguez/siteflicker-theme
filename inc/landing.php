@@ -479,6 +479,7 @@ function sf_page_lp_freelance() {
 			array(
 				"I'm John Ray Portuguez, a web developer in Mandaluyong, Metro Manila. I've built websites for more than 11 years, including work with BuddyBoss, Nexcess and 7 teams in total. SiteFlicker is my own practice, so the person who answers your message is the person who writes the code.",
 				"That keeps things simple. Nothing gets lost between a salesperson, a project manager and a developer, and when you ask why something works the way it does, I can tell you.",
+				"Freelance projects are one part of my work as a " . sf_a( '/', 'web developer in the Philippines' ) . ". I also take full-time and contract roles.",
 			)
 		)
 	)
@@ -581,7 +582,7 @@ function sf_page_lp_mandaluyong() {
 		sf_lp_paras(
 			array(
 				"Most projects run by chat, email and video call, which keeps them moving without anyone sitting in EDSA traffic. Being in the same city still helps. When a project needs it, we can arrange to meet, look at your place and decide together what customers should see first.",
-				"You deal with me from the first message to launch. I've spent more than 11 years building websites with 7 teams, and I do the design, the code and the follow-up myself.",
+				"You deal with me from the first message to launch. I've spent more than 11 years building websites with 7 teams, and I do the design, the code and the follow-up myself. My home page has more about my work as a " . sf_a( '/', 'web developer and designer in the Philippines' ) . ".",
 			)
 		)
 		. sf_p( "If you're starting from nothing, begin with a " . sf_a( '/services/wordpress-website-development/', 'WordPress website' ) . ". If you have a site that stopped working, go straight to " . sf_a( '/services/website-maintenance-repair/', 'website repair' ) . "." )
@@ -643,7 +644,7 @@ function sf_page_lp_makati() {
 		sf_lp_paras(
 			array(
 				"Corporate projects stall when feedback gets lost. I keep one written scope, share a private preview link and collect comments in rounds, so a partner can review everything in ten minutes between meetings.",
-				"I can work with your existing brand guide, your marketing agency or a " . sf_a( '/services/wordpress-website-development/', 'Figma design that needs building in WordPress' ) . ". I'm based in Mandaluyong, across the Pasig River, and meetings in Makati can be arranged when they're useful.",
+				"I can work with your existing brand guide, your marketing agency or a " . sf_a( '/services/wordpress-website-development/', 'Figma design that needs building in WordPress' ) . ". I'm based in Mandaluyong, across the Pasig River, and meetings in Makati can be arranged when they're useful. For an overview of everything I do, see " . sf_a( '/', 'my web design and development work' ) . ".",
 				"Already have a company site that's slow or hard to find? A " . sf_a( '/services/website-speed-seo/', 'speed and SEO check' ) . " often costs far less effort than a redesign.",
 			)
 		)
@@ -707,7 +708,7 @@ function sf_page_lp_bgc() {
 			array(
 				"Some companies hand me the whole website. Others already have developers and need senior front-end or WordPress help for a few weeks. I'm comfortable with both: Git, code review, tickets and written updates are how I normally work.",
 				"I also build apps with AI assistance, including an offline " . sf_a( '/work/allies-pos/', 'Android point-of-sale app' ) . " and browser games. It's a quick way to test an idea before committing a full budget to it.",
-				"Everything runs online by default, and I can travel from Mandaluyong for a kickoff or workshop when it's arranged ahead.",
+				"Everything runs online by default, and I can travel from Mandaluyong for a kickoff or workshop when it's arranged ahead. Teams in other cities and countries also hire me as their " . sf_a( '/', 'web developer in the Philippines' ) . ".",
 			)
 		)
 	)
@@ -768,7 +769,7 @@ function sf_page_lp_ortigas() {
 		'Right next door',
 		sf_lp_paras(
 			array(
-				"I'm based in Mandaluyong, which shares Ortigas Center with Pasig, so meeting near your office is easy to arrange. Day to day, work happens online and you always have a preview link to check progress.",
+				"I'm based in Mandaluyong, which shares Ortigas Center with Pasig, so meeting near your office is easy to arrange. Day to day, work happens online and you always have a preview link to check progress. My clients come from outside Pasig too: here's " . sf_a( '/', 'what I do as a web developer' ) . ".",
 				"For catalogue sites, we start with your product list, even if it's a messy spreadsheet. I help clean up names and categories before design begins. If you decide to accept orders online later, the same site can grow into a " . sf_a( '/services/woocommerce-developer/', 'WooCommerce store' ) . " without starting again.",
 				"Not sure which developer to pick? I wrote a guide on " . sf_a( '/how-to-choose-a-web-developer-in-the-philippines/', 'how to choose a web developer' ) . ", including questions to ask me or anyone else.",
 			)

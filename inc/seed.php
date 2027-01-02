@@ -289,13 +289,13 @@ function sf_seed() {
 
 	// 6. Pages.
 	$pages = array(
-		'home'     => array( 'Home', 'sf_page_home', 'SiteFlicker is John Ray Portuguez, a web developer in Metro Manila building fast WordPress websites and WooCommerce stores for businesses in the Philippines and worldwide.' ),
+		'home'     => array( 'Home', 'sf_page_home', 'I\'m John Ray Portuguez, a web developer and designer in the Philippines. I build fast WordPress websites and online stores, and join teams full-time or on contract.' ),
 		'work'     => array( 'Work', 'sf_page_work', 'See websites built by SiteFlicker: WordPress sites and online stores for healthcare, retail, real estate and finance businesses in the Philippines and abroad.' ),
 		'services' => array( 'Services', 'sf_page_services', 'SiteFlicker web design and development in the Philippines: custom WordPress sites, WooCommerce stores, Figma to code, speed and SEO for your business.' ),
 		'about'    => array( 'About', 'sf_page_about', 'Meet John Ray Portuguez, the web developer behind SiteFlicker in Mandaluyong, Metro Manila, with 11+ years building WordPress websites for businesses.' ),
 		'resume'   => array( 'Resume', 'sf_page_resume', 'Resume of John Ray Portuguez of SiteFlicker, a senior front-end and WordPress developer in Metro Manila. See experience, skills and education, or get the PDF.' ),
 		'blog'     => array( 'Blog', null, '' ),
-		'contact'  => array( 'Contact', 'sf_page_contact', 'Hire SiteFlicker for your website. Contact web developer John Ray Portuguez in Metro Manila by email, phone, WhatsApp or Messenger about your project.' ),
+		'contact'  => array( 'Contact', 'sf_page_contact', 'Contact John Ray Portuguez of SiteFlicker about a website, an online store or a front-end role, by email, phone, WhatsApp or Messenger.' ),
 	);
 	$ids   = array();
 	foreach ( $pages as $slug => $pg ) {

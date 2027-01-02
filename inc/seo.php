@@ -156,7 +156,7 @@ function sf_seo_title() {
 			'services' => __( 'Web Design & Development Services in the Philippines', 'siteflicker' ),
 			'work'     => __( 'Website Design & Development Portfolio', 'siteflicker' ),
 			'about'    => __( 'About John Ray Portuguez, Web Developer in Metro Manila', 'siteflicker' ),
-			'contact'  => __( 'Hire a Web Developer in the Philippines', 'siteflicker' ),
+			'contact'  => __( 'Contact John Ray Portuguez', 'siteflicker' ),
 			'resume'   => __( 'Resume: John Ray Portuguez, Senior Front-End Developer', 'siteflicker' ),
 		);
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
@@ -244,7 +244,7 @@ add_action(
 
 /** Description for the current view. */
 function sf_meta_description() {
-	$default = __( 'SiteFlicker is John Ray Portuguez, a web developer in Metro Manila building fast WordPress websites and WooCommerce stores for businesses in the Philippines and worldwide.', 'siteflicker' );
+	$default = __( 'I\'m John Ray Portuguez, a web developer and designer in the Philippines. I build fast WordPress websites and online stores, and join teams full-time or on contract.', 'siteflicker' );
 	if ( is_singular() ) {
 		$p    = get_queried_object();
 		$text = has_excerpt( $p ) ? $p->post_excerpt : wp_strip_all_tags( strip_shortcodes( $p->post_content ) );
@@ -376,7 +376,7 @@ add_filter(
 	'document_title_parts',
 	function ( $parts ) {
 		if ( is_front_page() ) {
-			$parts['title']   = 'Web & WordPress Developer in the Philippines';
+			$parts['title']   = 'Web Developer & Designer in the Philippines';
 			$parts['tagline'] = 'John Ray Portuguez';
 			unset( $parts['site'] );
 			return $parts;

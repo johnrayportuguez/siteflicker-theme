@@ -202,8 +202,8 @@ function sf_query_projects( $o = array() ) {
 /** Home hero with dual CTA, interactive terminal and Flick. */
 function sf_section_hero() {
 	$left  = sf_p( 'open to work · remote · Manila GMT+8', array( 'class' => 'is-style-badge sf-open-to-work' ) );
-	$left .= sf_h( 'Web &amp; ' . sf_mark( 'WordPress' ) . ' Developer in the Philippines', array( 'level' => 1 ) );
-	$left .= sf_p( 'I\'m John Ray, a senior front-end developer and web designer in Mandaluyong, Metro Manila. For 11+ years I\'ve built custom WordPress themes, plugins and fast, accessible websites for businesses in the Philippines and worldwide. I also ship AI-assisted apps.', array( 'size' => 'large' ) );
+	$left .= sf_h( sf_mark( 'Web Developer' ) . ' &amp; Designer in the Philippines', array( 'level' => 1 ) );
+	$left .= sf_p( 'I\'m John Ray, a web developer and designer in Mandaluyong, Metro Manila. For 11+ years I\'ve built custom WordPress themes, plugins and fast, accessible websites for businesses in the Philippines and worldwide. Hire me to build your site, or to join your team full-time or on contract.', array( 'size' => 'large' ) );
 	$left .= sf_buttons(
 		array(
 			array( './start-project', '/contact/', array( 'class' => 'sf-icon-rocket' ) ),
@@ -292,6 +292,60 @@ function sf_section_services( $full = false ) {
 		return sf_section( 'Services', sf_group( $grid, array( 'layout' => 'grid', 'min' => '16rem', 'cols' => 4, 'gap' => '30', 'name' => 'Service cards' ) ), array( 'pad' => array( '20', '60' ) ) );
 	}
 	return sf_section( 'Services', $head . sf_group( $grid, array( 'layout' => 'grid', 'min' => '17rem', 'cols' => 3, 'gap' => '30', 'name' => 'Service cards' ) ) . $more );
+}
+
+/** Home: what hiring a web developer here looks like, for businesses and for employers. */
+function sf_section_hire() {
+	$client = sf_group(
+		sf_h( 'For businesses that need a website', array( 'level' => 3, 'class' => 'sf-icon-store', 'size' => 'x-large' ) )
+		. sf_p( 'I design your website and build it, from the first sketch to launch. We agree on the pages and the timeline in writing, and you follow the work on a private preview link. The domain, hosting and administrator account stay in your name.' )
+		. sf_list(
+			array(
+				sf_a( '/services/wordpress-website-development/', 'WordPress websites' ) . ' your team can edit without calling me',
+				sf_a( '/services/woocommerce-developer/', 'Online stores' ) . ' with GCash, Maya, cards or cash on delivery',
+				sf_a( '/services/website-speed-seo/', 'Speed and SEO fixes' ) . ' for sites that load slowly or don\'t show up on Google',
+				sf_a( '/services/website-maintenance-repair/', 'Care and repairs' ) . ', including sites another developer left behind',
+			)
+		)
+		. sf_buttons( array( array( 'start a project', '/contact/', array( 'class' => 'sf-icon-rocket' ) ) ) ),
+		array( 'class' => 'is-style-glass-card', 'padx' => '40', 'layout' => 'default', 'name' => 'For businesses' )
+	);
+	$team   = sf_group(
+		sf_h( 'For companies that need a developer', array( 'level' => 3, 'class' => 'sf-icon-briefcase', 'size' => 'x-large' ) )
+		. sf_p( 'I\'ve spent 11+ years in front-end and WordPress work, including five years building plugins and features at BuddyBoss and senior plugin work at Nexcess. I\'m open to full-time and contract roles, remote or Manila-based.' )
+		. sf_list(
+			array(
+				'HTML5, CSS3, JavaScript, PHP and MySQL',
+				'Custom WordPress themes, plugins and API integrations',
+				'Git, code review, tickets and written updates',
+				'Overlap with US, UK, EU and Australian hours',
+			)
+		)
+		. sf_buttons( array( array( 'view resume', '/resume/', array( 'style' => 'gradient-border', 'class' => 'sf-icon-arrow' ) ) ) ),
+		array( 'class' => 'is-style-glass-card', 'padx' => '40', 'layout' => 'default', 'name' => 'For companies' )
+	);
+	return sf_section(
+		'Hire a web developer',
+		sf_head( 'hire --web-developer', 'Looking for a web developer in the Philippines?', 'Whether you need a website built or a developer on your team, you work with me directly. I\'m based in Metro Manila and work online with clients across the country and abroad.' )
+		. sf_group( $client . $team, array( 'layout' => 'grid', 'min' => '20rem', 'cols' => 2, 'gap' => '30', 'name' => 'Businesses and companies' ) )
+		. sf_p( 'Still comparing your options? Read ' . sf_a( '/how-to-choose-a-web-developer-in-the-philippines/', 'my guide to choosing a developer' ) . ', or see ' . sf_a( '/services/freelance-web-developer-philippines/', 'how freelance projects work' ) . '.' )
+	);
+}
+
+/** Home FAQ: questions the Services page doesn't already answer. */
+function sf_section_home_faq() {
+	$qa = array(
+		array( 'What does a web developer do for a business?', 'A web developer turns your goals into a working website: planning the pages, designing them, writing the code, testing on real phones and putting the site online. I also take care of speed, search engine basics and updates after launch.' ),
+		array( 'Do I need a separate web designer?', 'No. I do both the design and the development. If you already have a designer or a finished Figma file, I build from that instead.' ),
+		array( 'What should I prepare before I message you?', 'A few lines are enough: what your business does, what you need and when you need it. Add a link to your current website if you have one, and two or three sites you like. Your logo, photos and service list can follow.' ),
+		array( 'Can I hire you if my company is outside the Philippines?', 'Yes. I work remotely by email, chat and video call, with written updates and a preview link, so you can check progress whatever your time zone.' ),
+		array( 'Can I update the website myself after launch?', 'Yes. I build with the standard WordPress editor, so you can change text, photos and links without touching code.' ),
+	);
+	$out = '';
+	foreach ( $qa as $x ) {
+		$out .= sf_details( $x[0], $x[1] );
+	}
+	return sf_section( 'Home FAQ', sf_head( 'faq --hiring', 'Before you hire a web developer' ) . sf_group( $out, array( 'class' => 'is-style-glass-card', 'padx' => '40', 'gap' => '20', 'layout' => 'default', 'name' => 'FAQ list' ) ), array( 'content' => '860px' ) );
 }
 
 /** Featured client work. */
@@ -521,7 +575,7 @@ function sf_page_header( $prompt, $title, $lead, $bot ) {
  * ---------------------------------------------------------------------- */
 
 function sf_page_home() {
-	return sf_section_hero() . sf_section_stats() . sf_section_marquee() . sf_section_services() . sf_section_featured_work() . sf_section_ai_apps() . sf_section_games() . sf_section_timeline_teaser() . sf_section_process() . sf_section_cta();
+	return sf_section_hero() . sf_section_stats() . sf_section_marquee() . sf_section_services() . sf_section_hire() . sf_section_featured_work() . sf_section_ai_apps() . sf_section_games() . sf_section_timeline_teaser() . sf_section_process() . sf_section_home_faq() . sf_section_cta();
 }
 
 function sf_page_services() {
@@ -566,7 +620,7 @@ function sf_page_about() {
 	$story  = sf_p( 'whoami', array( 'class' => 'is-style-prompt' ) );
 	$story .= sf_h( 'Hi, I\'m John Ray', array( 'level' => 1 ) );
 	$story .= sf_p( 'I\'m a senior front-end and WordPress web developer based in Mandaluyong, Metro Manila, Philippines, with more than 11 years in WordPress. I started building sites for local businesses in 2015 and went on to agency work at Comm&amp;Sense, Sourcefit and Sunday Studio. Then came product engineering: five years building plugins and features at BuddyBoss, and senior plugin work at Nexcess.', array( 'size' => 'large' ) );
-	$story .= sf_p( 'Through it all I\'ve kept SiteFlicker going, turning designs into fast, editable WordPress sites for clients. Lately I\'ve been building independent apps with AI-assisted workflows using Claude, OpenAI Codex and Devin AI, from an Android point-of-sale app for a restaurant to browser games.' );
+	$story .= sf_p( 'Through it all I\'ve kept SiteFlicker going, turning designs into fast, editable WordPress sites for clients. Lately I\'ve been building independent apps with AI-assisted workflows using Claude, OpenAI Codex and Devin AI, from an Android point-of-sale app for a restaurant to browser games. You can hire me as a ' . sf_a( '/', 'web developer in the Philippines' ) . ' for a single project or as part of your team.' );
 	$story .= sf_list( array( 'Manila, PH · GMT+8', 'Remote-ready', '11+ years', 'BS Computer Science, EARIST', 'Freelance and full-time' ), array( 'class' => 'is-style-chips', 'name' => 'Quick facts' ) );
 	$how    = sf_group(
 		sf_card( 'terminal', 'Clean, editable builds', 'Native blocks, sensible structure and no lock-in. Your team can edit text, images and links without calling me.' )
@@ -699,7 +753,7 @@ function sf_page_contact() {
 		. sf_buttons( array( array( 'view resume', '/resume/', array( 'style' => 'gradient-border', 'class' => 'sf-icon-arrow' ) ) ) ),
 		array( 'class' => 'is-style-gradient-border', 'padx' => '40', 'layout' => 'default', 'name' => 'For recruiters' )
 	);
-	return sf_page_header( 'ping john-ray', 'Hire a web developer in the Philippines', 'It\'s {time} in Manila right now. I usually reply within a few hours.', 'ping' )
+	return sf_page_header( 'ping john-ray', 'Let\'s talk about your project', 'It\'s {time} in Manila right now. I usually reply within a few hours.', 'ping' )
 		. sf_section(
 			'Two paths',
 			sf_group( $client . $hire, array( 'layout' => 'grid', 'min' => '20rem', 'cols' => 2, 'gap' => '30', 'name' => 'Clients and recruiters' ) )
